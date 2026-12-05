@@ -20,9 +20,7 @@ As cópias em `reference_5_seed/` são idênticas aos resumos correspondentes
 em `../../results/` no commit de base. Assim, este diretório também pode ser
 enviado isoladamente como ZIP sem perder a comparação.
 
-Os notebooks originais ainda mostram a execução habitual. As figuras deste
-diretório correspondem ao estudo de 30 seeds e não devem ser misturadas com
-as figuras dos notebooks sem atualizar as respetivas legendas e números.
+Os notebooks da raiz ainda mostram 5 seeds; as figuras desta pasta mostram 30.
 
 ## O que foi executado
 
@@ -35,70 +33,27 @@ as figuras dos notebooks sem atualizar as respetivas legendas e números.
 | 8: retenção | 2 cenários × 3 políticas | 180 |
 | **Total** | | **1 440** |
 
-O ficheiro [RUN_30_SEEDS.py](RUN_30_SEEDS.py) coordenou as cinco etapas e
-[ANALYZE_30_SEEDS.py](ANALYZE_30_SEEDS.py) calculou a análise estatística.
-[RUN_30_SEEDS_status.json](RUN_30_SEEDS_status.json) regista as etapas
-concluídas, versões e tempos. Os ficheiros em `experiments/` são cópias dos
-scripts usados na execução. Em relação ao código de base, as únicas mudanças
-funcionais nos scripts experimentais foram passar de 5 para 30 seeds nos
-pontos 4, 5 e 6, e limitar a 10 os processos simultâneos nos pontos 4, 5 e 7. Os restantes
-scripts e a implementação do modelo foram copiados sem alterações funcionais.
+O [orquestrador](RUN_30_SEEDS.py) correu as cinco etapas, e o
+[estado](RUN_30_SEEDS_status.json) guarda versões e tempos. `experiments/`,
+`src/` e o modelo são uma cópia do código executado, incluída para que o ZIP
+continue reproduzível se a `main` mudar. As mudanças funcionais nos scripts
+experimentais foram aumentar as seeds de 5 para 30 e limitar os pontos
+paralelos a 10 processos.
 
-Os cinco blocos foram avaliados com o mesmo stream dentro de cada cenário e
-seed. Os cenários ABA e ABABA partilham as três primeiras fases para a mesma
-seed; por isso, a análise estatística trata-os separadamente. A comparação
-das políticas usa macro-F1 prequencial global, Friedman por cenário, testes
-Wilcoxon emparelhados com correção de Holm nas seis comparações e intervalos
-bootstrap emparelhados de 95% (20 000 repetições, seed 2026).
+O [guia de resultados](RESULTS_INTERPRETATION.md) explica as diferenças face
+às 5 seeds e a relação com `results_exp/` e `results_exp2/`. Os testes
+estatísticos do ponto 8 estão em [policy_stats.json](analysis/policy_stats.json).
+O [verificador](VERIFY_STUDY.py) confirma que as primeiras cinco seeds
+reproduzem os 240 valores individuais da execução habitual.
 
-Verificação cruzada: os **240 valores individuais de macro-F1** das cinco
-seeds originais coincidem exatamente com os correspondentes valores das
-primeiras cinco seeds deste estudo, nos cinco pontos acima.
+O [piloto](pilot/) mediu tempo e memória numa única configuração de drift
+incremental; não faz parte das 1 440 execuções comparativas.
 
-## Resultados de referência
-
-Média do macro-F1 global, arredondada a quatro casas. Os valores da execução
-habitual foram calculados a partir dos JSON já existentes na raiz; os da
-execução alargada, a partir dos JSON deste diretório.
-
-| Cenário e política de retenção | 5 seeds | 30 seeds |
-| --- | ---: | ---: |
-| ABA, suporte | 0,5742 | 0,5653 |
-| ABA, LRU | 0,6559 | 0,6617 |
-| ABA, FIFO | 0,6609 | 0,6650 |
-| ABABA, suporte | 0,5796 | 0,5702 |
-| ABABA, LRU | 0,6517 | 0,6559 |
-| ABABA, FIFO | 0,6568 | 0,6594 |
-
-No cenário ABABA, o macro-F1 médio por limite foi: 5 regras, 0,5796 (5
-seeds) e 0,5702 (30); 10 regras, 0,6668 e 0,6511; 20 regras, 0,7000 e
-0,6970; sem limite, 0,7881 e 0,7826. Estes números mostram que as médias
-mudam com mais seeds, embora a ordenação principal se mantenha nestas
-comparações. O relatório estatístico completo está em
-[analysis/policy_stats.json](analysis/policy_stats.json).
-
-O [guia de interpretação](RESULTS_INTERPRETATION.md) explica cada ponto,
-as diferenças entre 5 e 30 seeds e a relação com `results_exp/` e
-`results_exp2/`.
-
-O ensaio em [pilot/](pilot/) é **outra experiência**: uma configuração de
-drift incremental, 20 000 observações por seed, 30 seeds e 10 processos.
-Serviu para medir tempo e memória antes da execução completa. O respetivo
-[código](pilot/benchmark_30_seeds.py) e
-[JSON](pilot/results_30seeds_10workers.json) estão separados dos cinco pontos
-comparativos. Não se devem somar as suas 30 execuções às 1 440 acima nem
-substituir métricas do estudo completo pelos números do piloto.
-
-O [registo do Terminal](evidence/terminal_output_redacted.txt) conserva as
-785 linhas da sessão enviada pelo Alexandre, desde o arranque até
-`[Process completed]`. Apenas o nome de utilizador e os caminhos locais
-foram substituídos; os resultados, mensagens e timestamps experimentais não
-foram alterados. SHA-256 do ficheiro original `Teste 30 Seeds output.txt`:
+O [registo do Terminal](evidence/terminal_output_redacted.txt) mantém as 785
+linhas da sessão, incluindo o fecho `[Process completed]`. Só foram ocultados
+o utilizador e os caminhos locais; os resultados e horários ficaram iguais.
+SHA-256 do ficheiro recebido (`Teste 30 Seeds output.txt`):
 `a505669c31fb5cf173dcb0ba17ec6418448497d9de7532e003d11a80f3dc96a3`.
-O registo mostra a execução contínua, e os JSON e o
-[verificador](VERIFY_STUDY.py) confirmam que os resultados guardados têm as
-30 seeds esperadas. O registo é evidência da execução, não uma prova
-criptográfica independente de que o cálculo ocorreu.
 
 ## Reprodução
 

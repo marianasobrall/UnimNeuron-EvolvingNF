@@ -1,8 +1,8 @@
 # Como interpretar a execução de 30 seeds
 
-Este guia acompanha os JSON, as figuras e o código deste diretório. As
-conclusões abaixo são **sobre estes streams sintéticos e estes parâmetros**;
-não substituem a discussão científica do artigo do grupo.
+Este guia lê os resultados dos streams sintéticos e dos parâmetros guardados
+nesta pasta. A discussão do artigo pode usar estes números depois de os
+integrar nas respetivas tabelas e figuras.
 
 ## Antes de comparar números
 
@@ -17,8 +17,8 @@ não substituem a discussão científica do artigo do grupo.
 - Os valores em tabelas são médias entre seeds, arredondadas a quatro casas.
   O desvio-padrão descreve a variação entre streams. Os 240 resultados
   individuais das primeiras cinco seeds coincidem exatamente nas duas
-  execuções, nos cinco pontos; mudar de 5 para 30 altera a média porque
-  acrescenta 25 streams, **não porque o algoritmo tenha mudado**.
+  execuções, nos cinco pontos. A média muda ao acrescentar 25 streams;
+  o algoritmo manteve-se igual.
 
 ## Ponto 4: complexidade dos dados
 
@@ -34,8 +34,8 @@ máximo 5 regras; `uncapped` não impõe esse teto.
 
 O modelo sem limite tem melhor média nos três níveis. No caso simples com 5
 regras, a média de 0,8566 esconde grande variação: desvio-padrão de 0,1910,
-mediana de 0,9398 e cinco seeds abaixo de 0,6. Isso indica sensibilidade à
-realização do stream, não uma falha de execução por si só. Com 5 regras,
+mediana de 0,9398 e cinco seeds abaixo de 0,6. As cinco seeds iniciais
+escondiam parte desta variação. Com 5 regras,
 cerca de 99,95% das regras criadas foram eliminadas na própria observação
 (`immediate_eviction_share`), sinal de pressão do limite sobre novas regras.
 No caso sobreposto, ambos os modelos ficam perto de 0,5 de macro-F1; mais
@@ -141,17 +141,15 @@ ABABA, `support` conservou em média os 5 IDs de regras da primeira
 ocorrência do conceito, enquanto LRU e FIFO conservaram 0 desses IDs no
 início do regresso. Apesar disso, LRU/FIFO tiveram melhor F1. Preservar
 IDs antigos não equivale a preservar conhecimento útil; a adaptação pode
-exigir a entrada de regras novas. Isto é uma interpretação compatível com
-os registos, não prova causal completa do mecanismo.
+exigir a entrada de regras novas.
 
 ## Ensaio piloto e outras pastas do repositório
 
 `pilot/` contém **uma única configuração** de drift incremental: 30 seeds,
 20 000 observações por seed e 10 processos. O JSON regista 417,1 segundos
 de tempo total, mediana de 125,2 segundos por seed e pico de 38,7 MiB por
-processo. Serviu para verificar viabilidade no computador; não substitui
-as 1 440 execuções principais e não deve ser comparado diretamente com
-o tempo da sessão completa.
+processo. Serviu para verificar a viabilidade no computador. É uma carga
+de trabalho diferente das 1 440 execuções principais.
 
 `results_exp/` é o conjunto original de comparações entre UnimNeuron e
 outros modelos em datasets reais e sintéticos, produzido pelo protocolo de
@@ -170,11 +168,10 @@ O registo em `evidence/terminal_output_redacted.txt` mostra, numa sessão
 de 4 de dezembro de 2026, o início e conclusão das cinco etapas, seguido
 da análise estatística e de `[Process completed]`. `RUN_30_SEEDS_status.json`
 e `VERIFY_STUDY.py` conferem a presença dos resultados e das 30 seeds.
-Estes elementos são suficientes para **auditar os artefactos entregues**;
-uma reprodução independente continua a ser a confirmação mais forte.
+O verificador confere os artefactos; uma reprodução independente confirma
+também o cálculo.
 
 Se os números de 30 seeds forem usados no artigo ou na apresentação, as
 tabelas, figuras, legendas e texto ainda precisam de ser atualizados pela
-equipa. Em particular, indicar sempre o número de seeds e evitar afirmar
-que os cinco pontos tiveram testes estatísticos: o teste emparelhado incluído
-aqui incide sobre as políticas de retenção do ponto 8.
+equipa. Indicar sempre o número de seeds. O teste emparelhado incluído aqui
+incide sobre as políticas de retenção do ponto 8.
