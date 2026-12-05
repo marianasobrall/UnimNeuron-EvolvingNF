@@ -5,7 +5,7 @@ gradual and incremental. The change starts early (2,000) or late (10,000) in a
 stream of 20,000 samples; gradual and incremental changes last 2,000 samples.
 For the same seed, the three streams use the same random numbers, so they differ
 only in how the change happens. Each case runs with max_rules=5 and without a
-limit, for five seeds.
+limit, for 30 seeds.
 
 Features already lie in [0, 1], so no scaling is used (no future information).
 For the first seed the original model runs next to the instrumented one and the
@@ -24,7 +24,7 @@ below instead. None means the level was never reached.
 
 Run:          python experiments/drift_types.py
 Quick check:  python experiments/drift_types.py --quick
-The seeds run in parallel, one per processor core.
+The seeds run in parallel, with at most 10 workers by default.
 Results:      results/5_drift_types/
 """
 

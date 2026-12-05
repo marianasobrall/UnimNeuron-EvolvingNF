@@ -8,13 +8,17 @@ emparelhadas (0–29) por configuração**. O código de base foi copiado da
 
 ## Onde estão as duas versões
 
-| Experiência | Execução habitual (5 seeds) | Estudo alargado (30 seeds) |
+| Experiência | Cópia dos resumos habituais (5 seeds) | Estudo alargado (30 seeds) |
 | --- | --- | --- |
-| Complexidade | [resultado original](../../results/5_complexity/summary.json) | [resultado alargado](results/5_complexity/summary.json) |
-| Tipos de drift | [resultado original](../../results/5_drift_types/summary.json) | [resultado alargado](results/5_drift_types/summary.json) |
-| Drift recorrente | [resultado original](../../results/6_recurring_drift/summary.json) | [resultado alargado](results/6_recurring_drift/summary.json) |
-| Limite de regras | [resultado original](../../results/7_rule_budget/full/summary.json) | [resultado alargado](results/7_rule_budget/full/summary.json) |
-| Retenção | [resultado original](../../results/6_retention/recurring_summary.json) | [resultado alargado](results/6_retention/recurring_summary.json) |
+| Complexidade | [5 seeds](reference_5_seed/results/5_complexity/summary.json) | [30 seeds](results/5_complexity/summary.json) |
+| Tipos de drift | [5 seeds](reference_5_seed/results/5_drift_types/summary.json) | [30 seeds](results/5_drift_types/summary.json) |
+| Drift recorrente | [5 seeds](reference_5_seed/results/6_recurring_drift/summary.json) | [30 seeds](results/6_recurring_drift/summary.json) |
+| Limite de regras | [5 seeds](reference_5_seed/results/7_rule_budget/full/summary.json) | [30 seeds](results/7_rule_budget/full/summary.json) |
+| Retenção | [5 seeds](reference_5_seed/results/6_retention/recurring_summary.json) | [30 seeds](results/6_retention/recurring_summary.json) |
+
+As cópias em `reference_5_seed/` são idênticas aos resumos correspondentes
+em `../../results/` no commit de base. Assim, este diretório também pode ser
+enviado isoladamente como ZIP sem perder a comparação.
 
 Os notebooks originais ainda mostram a execução habitual. As figuras deste
 diretório correspondem ao estudo de 30 seeds e não devem ser misturadas com
@@ -36,8 +40,8 @@ O ficheiro [RUN_30_SEEDS.py](RUN_30_SEEDS.py) coordenou as cinco etapas e
 [RUN_30_SEEDS_status.json](RUN_30_SEEDS_status.json) regista as etapas
 concluídas, versões e tempos. Os ficheiros em `experiments/` são cópias dos
 scripts usados na execução. Em relação ao código de base, as únicas mudanças
-nos scripts experimentais foram passar de 5 para 30 seeds nos pontos 4, 5 e
-6, e limitar a 10 os processos simultâneos nos pontos 4, 5 e 7. Os restantes
+funcionais nos scripts experimentais foram passar de 5 para 30 seeds nos
+pontos 4, 5 e 6, e limitar a 10 os processos simultâneos nos pontos 4, 5 e 7. Os restantes
 scripts e a implementação do modelo foram copiados sem alterações funcionais.
 
 Os cinco blocos foram avaliados com o mesmo stream dentro de cada cenário e
@@ -73,6 +77,10 @@ mudam com mais seeds, embora a ordenação principal se mantenha nestas
 comparações. O relatório estatístico completo está em
 [analysis/policy_stats.json](analysis/policy_stats.json).
 
+O [guia de interpretação](RESULTS_INTERPRETATION.md) explica cada ponto,
+as diferenças entre 5 e 30 seeds e a relação com `results_exp/` e
+`results_exp2/`.
+
 O ensaio em [pilot/](pilot/) é **outra experiência**: uma configuração de
 drift incremental, 20 000 observações por seed, 30 seeds e 10 processos.
 Serviu para medir tempo e memória antes da execução completa. O respetivo
@@ -80,6 +88,17 @@ Serviu para medir tempo e memória antes da execução completa. O respetivo
 [JSON](pilot/results_30seeds_10workers.json) estão separados dos cinco pontos
 comparativos. Não se devem somar as suas 30 execuções às 1 440 acima nem
 substituir métricas do estudo completo pelos números do piloto.
+
+O [registo do Terminal](evidence/terminal_output_redacted.txt) conserva as
+785 linhas da sessão enviada pelo Alexandre, desde o arranque até
+`[Process completed]`. Apenas o nome de utilizador e os caminhos locais
+foram substituídos; os resultados, mensagens e timestamps experimentais não
+foram alterados. SHA-256 do ficheiro original `Teste 30 Seeds output.txt`:
+`a505669c31fb5cf173dcb0ba17ec6418448497d9de7532e003d11a80f3dc96a3`.
+O registo mostra a execução contínua, e os JSON e o
+[verificador](VERIFY_STUDY.py) confirmam que os resultados guardados têm as
+30 seeds esperadas. O registo é evidência da execução, não uma prova
+criptográfica independente de que o cálculo ocorreu.
 
 ## Reprodução
 
@@ -90,6 +109,7 @@ Usar Python 3.13 numa pasta virtual criada **aqui**, instalar
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m unittest discover -s tests
+.venv/bin/python VERIFY_STUDY.py
 .venv/bin/python RUN_30_SEEDS.py
 ```
 
@@ -97,7 +117,7 @@ O programa verifica os resumos antes de executar cada etapa. Como os cinco
 resumos entregues já estão completos, uma nova chamada salta essas etapas.
 Para repetir tudo, trabalhar numa **cópia** deste diretório e retirar nela os
 JSON de resumo antes de executar. Os dados brutos CSV, ambientes virtuais,
-ficheiros de cache e logs locais não foram incluídos, para manter o estudo
-legível e evitar publicar caminhos pessoais. A reprodução integral gera-os
-novamente. Para repetir apenas a análise estatística, executar
+ficheiros de cache e logs completos com caminhos pessoais não foram incluídos,
+para manter o estudo legível. A reprodução integral gera novamente os dados
+brutos. Para repetir apenas a análise estatística, executar
 `.venv/bin/python ANALYZE_30_SEEDS.py`.

@@ -1,0 +1,785 @@
+Last login: Fri Dec  4 19:53:28 on ttys000
+<local-study-directory>/INICIAR_30_SEEDS.command ; exit;
+(base) <local-user>@Mac ~ % <local-study-directory>/INICIAR_30_SEEDS.command ; exit;
+30 seeds por comparação; até 10 processos nos pontos paralelos.
+Cópia isolada: <local-study-directory>
+Progresso também guardado em: <local-study-directory>/RUN_30_SEEDS.log
+
+[2026-12-04T19:54:29] 4 · Data complexity iniciado
+Matplotlib is building the font cache; this may take a moment.
+seed 2 simple_capped macro-F1 0.9255 | final rules 5
+seed 8 simple_capped macro-F1 0.9573 | final rules 5
+seed 3 simple_capped macro-F1 0.9731 | final rules 5
+seed 9 simple_capped macro-F1 0.9411 | final rules 5
+seed 6 simple_capped macro-F1 0.9499 | final rules 5
+seed 4 simple_capped macro-F1 0.9391 | final rules 5
+seed 1 simple_capped macro-F1 0.9334 | final rules 5
+seed 7 simple_capped macro-F1 0.953 | final rules 5
+seed 5 simple_capped macro-F1 0.4074 | final rules 5
+seed 0 simple_capped macro-F1 0.5681 | final rules 5
+seed 5 simple_uncapped macro-F1 0.9527 | final rules 34
+seed 3 simple_uncapped macro-F1 0.9612 | final rules 46
+seed 7 simple_uncapped macro-F1 0.973 | final rules 42
+seed 5 medium_capped macro-F1 0.6293 | final rules 5
+seed 2 simple_uncapped macro-F1 0.9545 | final rules 47
+seed 4 simple_uncapped macro-F1 0.9725 | final rules 45
+seed 1 simple_uncapped macro-F1 0.9874 | final rules 47
+seed 9 simple_uncapped macro-F1 0.9865 | final rules 53
+seed 3 medium_capped macro-F1 0.5694 | final rules 5
+seed 6 simple_uncapped macro-F1 0.986 | final rules 53
+seed 8 simple_uncapped macro-F1 0.886 | final rules 53
+seed 7 medium_capped macro-F1 0.5996 | final rules 5
+seed 2 medium_capped macro-F1 0.572 | final rules 5
+seed 4 medium_capped macro-F1 0.7147 | final rules 5
+seed 1 medium_capped macro-F1 0.713 | final rules 5
+seed 9 medium_capped macro-F1 0.6766 | final rules 5
+seed 6 medium_capped macro-F1 0.6355 | final rules 5
+seed 8 medium_capped macro-F1 0.6955 | final rules 5
+seed 0 simple_uncapped macro-F1 0.949 | final rules 36
+seed 0 medium_capped macro-F1 0.3758 | final rules 5
+seed 5 medium_uncapped macro-F1 0.618 | final rules 69
+seed 6 medium_uncapped macro-F1 0.652 | final rules 54
+seed 3 medium_uncapped macro-F1 0.6841 | final rules 68
+seed 2 medium_uncapped macro-F1 0.6922 | final rules 63
+seed 5 overlap_capped macro-F1 0.5144 | final rules 5
+seed 4 medium_uncapped macro-F1 0.7088 | final rules 67
+seed 1 medium_uncapped macro-F1 0.6554 | final rules 64
+seed 8 medium_uncapped macro-F1 0.6671 | final rules 62
+seed 6 overlap_capped macro-F1 0.5121 | final rules 5
+seed 7 medium_uncapped macro-F1 0.6957 | final rules 71
+seed 3 overlap_capped macro-F1 0.4876 | final rules 5
+seed 9 medium_uncapped macro-F1 0.721 | final rules 65
+seed 2 overlap_capped macro-F1 0.5158 | final rules 5
+seed 4 overlap_capped macro-F1 0.5132 | final rules 5
+seed 1 overlap_capped macro-F1 0.5055 | final rules 5
+seed 8 overlap_capped macro-F1 0.5131 | final rules 5
+seed 7 overlap_capped macro-F1 0.5102 | final rules 5
+seed 9 overlap_capped macro-F1 0.5036 | final rules 5
+seed 5 overlap_uncapped macro-F1 0.5097 | final rules 69
+seed 3 overlap_uncapped macro-F1 0.5152 | final rules 70
+seed 8 overlap_uncapped macro-F1 0.5196 | final rules 67
+seed 10 simple_capped macro-F1 0.9332 | final rules 5
+seed 7 overlap_uncapped macro-F1 0.5195 | final rules 65
+seed 1 overlap_uncapped macro-F1 0.5231 | final rules 67
+seed 6 overlap_uncapped macro-F1 0.5181 | final rules 80
+seed 11 simple_capped macro-F1 0.4093 | final rules 5
+seed 2 overlap_uncapped macro-F1 0.5127 | final rules 75
+seed 4 overlap_uncapped macro-F1 0.5165 | final rules 70
+seed 9 overlap_uncapped macro-F1 0.5178 | final rules 71
+seed 12 simple_capped macro-F1 0.9322 | final rules 5
+seed 13 simple_capped macro-F1 0.9405 | final rules 5
+seed 14 simple_capped macro-F1 0.9525 | final rules 5
+seed 15 simple_capped macro-F1 0.9514 | final rules 5
+seed 16 simple_capped macro-F1 0.9581 | final rules 5
+seed 17 simple_capped macro-F1 0.9523 | final rules 5
+seed 18 simple_capped macro-F1 0.3906 | final rules 5
+seed 0 medium_uncapped macro-F1 0.6147 | final rules 83
+seed 11 simple_uncapped macro-F1 0.9511 | final rules 39
+seed 10 simple_uncapped macro-F1 0.9311 | final rules 45
+seed 13 simple_uncapped macro-F1 0.9726 | final rules 39
+seed 16 simple_uncapped macro-F1 0.9455 | final rules 39
+seed 11 medium_capped macro-F1 0.5697 | final rules 5
+seed 12 simple_uncapped macro-F1 0.9744 | final rules 44
+seed 10 medium_capped macro-F1 0.6418 | final rules 5
+seed 14 simple_uncapped macro-F1 0.969 | final rules 42
+seed 0 overlap_capped macro-F1 0.5086 | final rules 5
+seed 13 medium_capped macro-F1 0.6136 | final rules 5
+seed 18 simple_uncapped macro-F1 0.9178 | final rules 42
+seed 15 simple_uncapped macro-F1 0.9484 | final rules 45
+seed 16 medium_capped macro-F1 0.6959 | final rules 5
+seed 17 simple_uncapped macro-F1 0.9826 | final rules 44
+seed 12 medium_capped macro-F1 0.7179 | final rules 5
+seed 14 medium_capped macro-F1 0.5645 | final rules 5
+seed 18 medium_capped macro-F1 0.668 | final rules 5
+seed 15 medium_capped macro-F1 0.4388 | final rules 5
+seed 17 medium_capped macro-F1 0.6311 | final rules 5
+seed 11 medium_uncapped macro-F1 0.6655 | final rules 65
+seed 16 medium_uncapped macro-F1 0.6852 | final rules 59
+seed 10 medium_uncapped macro-F1 0.633 | final rules 67
+seed 11 overlap_capped macro-F1 0.5007 | final rules 5
+seed 16 overlap_capped macro-F1 0.5146 | final rules 5
+seed 13 medium_uncapped macro-F1 0.6361 | final rules 71
+seed 12 medium_uncapped macro-F1 0.6626 | final rules 65
+seed 18 medium_uncapped macro-F1 0.6687 | final rules 62
+seed 10 overlap_capped macro-F1 0.5197 | final rules 5
+seed 14 medium_uncapped macro-F1 0.6778 | final rules 63
+seed 12 overlap_capped macro-F1 0.5197 | final rules 5
+seed 13 overlap_capped macro-F1 0.5004 | final rules 5
+seed 18 overlap_capped macro-F1 0.5107 | final rules 5
+seed 17 medium_uncapped macro-F1 0.6571 | final rules 68
+seed 14 overlap_capped macro-F1 0.5022 | final rules 5
+seed 15 medium_uncapped macro-F1 0.6792 | final rules 75
+seed 17 overlap_capped macro-F1 0.5139 | final rules 5
+seed 15 overlap_capped macro-F1 0.5007 | final rules 5
+seed 16 overlap_uncapped macro-F1 0.5184 | final rules 68
+seed 11 overlap_uncapped macro-F1 0.5074 | final rules 69
+seed 0 overlap_uncapped macro-F1 0.5146 | final rules 75
+seed 19 simple_capped macro-F1 0.8667 | final rules 5
+seed 20 simple_capped macro-F1 0.9022 | final rules 5
+seed 10 overlap_uncapped macro-F1 0.5137 | final rules 76
+seed 21 simple_capped macro-F1 0.9504 | final rules 5
+seed 18 overlap_uncapped macro-F1 0.5158 | final rules 72
+seed 12 overlap_uncapped macro-F1 0.523 | final rules 71
+seed 14 overlap_uncapped macro-F1 0.5183 | final rules 66
+seed 13 overlap_uncapped macro-F1 0.5129 | final rules 77
+seed 22 simple_capped macro-F1 0.4051 | final rules 5
+seed 23 simple_capped macro-F1 0.9376 | final rules 5
+seed 24 simple_capped macro-F1 0.926 | final rules 5
+seed 17 overlap_uncapped macro-F1 0.5107 | final rules 67
+seed 25 simple_capped macro-F1 0.9453 | final rules 5
+seed 26 simple_capped macro-F1 0.9301 | final rules 5
+seed 27 simple_capped macro-F1 0.9701 | final rules 5
+seed 15 overlap_uncapped macro-F1 0.5164 | final rules 78
+seed 28 simple_capped macro-F1 0.9563 | final rules 5
+seed 19 simple_uncapped macro-F1 0.9746 | final rules 41
+seed 19 medium_capped macro-F1 0.7308 | final rules 5
+seed 20 simple_uncapped macro-F1 0.9926 | final rules 50
+seed 25 simple_uncapped macro-F1 0.9555 | final rules 38
+seed 24 simple_uncapped macro-F1 0.9281 | final rules 40
+seed 21 simple_uncapped macro-F1 0.9846 | final rules 51
+seed 20 medium_capped macro-F1 0.4508 | final rules 5
+seed 22 simple_uncapped macro-F1 0.9844 | final rules 53
+seed 23 simple_uncapped macro-F1 0.9853 | final rules 51
+seed 26 simple_uncapped macro-F1 0.9867 | final rules 49
+seed 25 medium_capped macro-F1 0.7161 | final rules 5
+seed 24 medium_capped macro-F1 0.6143 | final rules 5
+seed 21 medium_capped macro-F1 0.7238 | final rules 5
+seed 27 simple_uncapped macro-F1 0.9851 | final rules 44
+seed 22 medium_capped macro-F1 0.5792 | final rules 5
+seed 23 medium_capped macro-F1 0.666 | final rules 5
+seed 26 medium_capped macro-F1 0.6533 | final rules 5
+seed 28 simple_uncapped macro-F1 0.9398 | final rules 34
+seed 27 medium_capped macro-F1 0.6263 | final rules 5
+seed 28 medium_capped macro-F1 0.6729 | final rules 5
+seed 19 medium_uncapped macro-F1 0.6871 | final rules 67
+seed 19 overlap_capped macro-F1 0.4991 | final rules 5
+seed 25 medium_uncapped macro-F1 0.7139 | final rules 57
+seed 20 medium_uncapped macro-F1 0.6492 | final rules 68
+seed 21 medium_uncapped macro-F1 0.6612 | final rules 63
+seed 25 overlap_capped macro-F1 0.5103 | final rules 5
+seed 20 overlap_capped macro-F1 0.5101 | final rules 5
+seed 21 overlap_capped macro-F1 0.5039 | final rules 5
+seed 26 medium_uncapped macro-F1 0.6618 | final rules 71
+seed 22 medium_uncapped macro-F1 0.6897 | final rules 73
+seed 23 medium_uncapped macro-F1 0.7008 | final rules 67
+seed 24 medium_uncapped macro-F1 0.6947 | final rules 77
+seed 27 medium_uncapped macro-F1 0.705 | final rules 69
+seed 26 overlap_capped macro-F1 0.4982 | final rules 5
+seed 22 overlap_capped macro-F1 0.513 | final rules 5
+seed 23 overlap_capped macro-F1 0.5047 | final rules 5
+seed 28 medium_uncapped macro-F1 0.6987 | final rules 66
+seed 24 overlap_capped macro-F1 0.5097 | final rules 5
+seed 27 overlap_capped macro-F1 0.5011 | final rules 5
+seed 28 overlap_capped macro-F1 0.5115 | final rules 5
+seed 19 overlap_uncapped macro-F1 0.5087 | final rules 63
+seed 29 simple_capped macro-F1 0.9417 | final rules 5
+seed 25 overlap_uncapped macro-F1 0.5228 | final rules 65
+seed 20 overlap_uncapped macro-F1 0.5192 | final rules 71
+seed 21 overlap_uncapped macro-F1 0.5153 | final rules 68
+seed 26 overlap_uncapped macro-F1 0.5145 | final rules 64
+seed 27 overlap_uncapped macro-F1 0.5194 | final rules 63
+seed 28 overlap_uncapped macro-F1 0.5173 | final rules 68
+seed 23 overlap_uncapped macro-F1 0.5051 | final rules 76
+seed 24 overlap_uncapped macro-F1 0.5202 | final rules 67
+seed 22 overlap_uncapped macro-F1 0.5202 | final rules 81
+seed 29 simple_uncapped macro-F1 0.9834 | final rules 56
+seed 29 medium_capped macro-F1 0.6272 | final rules 5
+seed 29 medium_uncapped macro-F1 0.6884 | final rules 67
+seed 29 overlap_capped macro-F1 0.4967 | final rules 5
+seed 29 overlap_uncapped macro-F1 0.5192 | final rules 70
+4 · Data complexity concluído em 7.1 minutos.
+
+[2026-12-04T20:01:36] 5 · Drift types iniciado
+early capped abrupt F1 after drift 0.514 | final rules 5
+early capped gradual F1 after drift 0.533 | final rules 5
+early capped incremental F1 after drift 0.505 | final rules 5
+early uncapped abrupt F1 after drift 0.793 | final rules 90
+early uncapped gradual F1 after drift 0.805 | final rules 97
+early uncapped incremental F1 after drift 0.81 | final rules 104
+late capped abrupt F1 after drift 0.439 | final rules 5
+late capped gradual F1 after drift 0.447 | final rules 5
+late capped incremental F1 after drift 0.437 | final rules 5
+late uncapped abrupt F1 after drift 0.821 | final rules 118
+late uncapped gradual F1 after drift 0.826 | final rules 114
+late uncapped incremental F1 after drift 0.83 | final rules 125
+5 · Drift types concluído em 13.7 minutos.
+
+[2026-12-04T20:15:15] 6 · Recurring drift iniciado
+AAA 0 five F1 0.566 returns []
+AAA 0 none F1 0.752 returns []
+AAA 1 five F1 0.65 returns []
+AAA 1 none F1 0.653 returns []
+AAA 2 five F1 0.51 returns []
+AAA 2 none F1 0.816 returns []
+AAA 3 five F1 0.593 returns []
+AAA 3 none F1 0.663 returns []
+AAA 4 five F1 0.584 returns []
+AAA 4 none F1 0.784 returns []
+AAA 5 five F1 0.533 returns []
+AAA 5 none F1 0.462 returns []
+AAA 6 five F1 0.577 returns []
+AAA 6 none F1 0.56 returns []
+AAA 7 five F1 0.586 returns []
+AAA 7 none F1 0.783 returns []
+AAA 8 five F1 0.633 returns []
+AAA 8 none F1 0.692 returns []
+AAA 9 five F1 0.636 returns []
+AAA 9 none F1 0.812 returns []
+AAA 10 five F1 0.611 returns []
+AAA 10 none F1 0.807 returns []
+AAA 11 five F1 0.554 returns []
+AAA 11 none F1 0.814 returns []
+AAA 12 five F1 0.555 returns []
+AAA 12 none F1 0.796 returns []
+AAA 13 five F1 0.572 returns []
+AAA 13 none F1 0.533 returns []
+AAA 14 five F1 0.526 returns []
+AAA 14 none F1 0.667 returns []
+AAA 15 five F1 0.585 returns []
+AAA 15 none F1 0.735 returns []
+AAA 16 five F1 0.576 returns []
+AAA 16 none F1 0.756 returns []
+AAA 17 five F1 0.558 returns []
+AAA 17 none F1 0.809 returns []
+AAA 18 five F1 0.625 returns []
+AAA 18 none F1 0.452 returns []
+AAA 19 five F1 0.566 returns []
+AAA 19 none F1 0.749 returns []
+AAA 20 five F1 0.571 returns []
+AAA 20 none F1 0.624 returns []
+AAA 21 five F1 0.516 returns []
+AAA 21 none F1 0.58 returns []
+AAA 22 five F1 0.563 returns []
+AAA 22 none F1 0.799 returns []
+AAA 23 five F1 0.59 returns []
+AAA 23 none F1 0.507 returns []
+AAA 24 five F1 0.591 returns []
+AAA 24 none F1 0.815 returns []
+AAA 25 five F1 0.581 returns []
+AAA 25 none F1 0.822 returns []
+AAA 26 five F1 0.558 returns []
+AAA 26 none F1 0.749 returns []
+AAA 27 five F1 0.575 returns []
+AAA 27 none F1 0.714 returns []
+AAA 28 five F1 0.592 returns []
+AAA 28 none F1 0.514 returns []
+AAA 29 five F1 0.611 returns []
+AAA 29 none F1 0.724 returns []
+ABB 0 five F1 0.529 returns []
+ABB 0 none F1 0.751 returns []
+ABB 1 five F1 0.605 returns []
+ABB 1 none F1 0.749 returns []
+ABB 2 five F1 0.557 returns []
+ABB 2 none F1 0.815 returns []
+ABB 3 five F1 0.531 returns []
+ABB 3 none F1 0.748 returns []
+ABB 4 five F1 0.548 returns []
+ABB 4 none F1 0.789 returns []
+ABB 5 five F1 0.433 returns []
+ABB 5 none F1 0.718 returns []
+ABB 6 five F1 0.523 returns []
+ABB 6 none F1 0.763 returns []
+ABB 7 five F1 0.562 returns []
+ABB 7 none F1 0.813 returns []
+ABB 8 five F1 0.558 returns []
+ABB 8 none F1 0.808 returns []
+ABB 9 five F1 0.524 returns []
+ABB 9 none F1 0.824 returns []
+ABB 10 five F1 0.556 returns []
+ABB 10 none F1 0.813 returns []
+ABB 11 five F1 0.455 returns []
+ABB 11 none F1 0.816 returns []
+ABB 12 five F1 0.559 returns []
+ABB 12 none F1 0.826 returns []
+ABB 13 five F1 0.532 returns []
+ABB 13 none F1 0.702 returns []
+ABB 14 five F1 0.545 returns []
+ABB 14 none F1 0.795 returns []
+ABB 15 five F1 0.505 returns []
+ABB 15 none F1 0.821 returns []
+ABB 16 five F1 0.536 returns []
+ABB 16 none F1 0.842 returns []
+ABB 17 five F1 0.51 returns []
+ABB 17 none F1 0.779 returns []
+ABB 18 five F1 0.536 returns []
+ABB 18 none F1 0.702 returns []
+ABB 19 five F1 0.409 returns []
+ABB 19 none F1 0.778 returns []
+ABB 20 five F1 0.583 returns []
+ABB 20 none F1 0.763 returns []
+ABB 21 five F1 0.57 returns []
+ABB 21 none F1 0.782 returns []
+ABB 22 five F1 0.549 returns []
+ABB 22 none F1 0.825 returns []
+ABB 23 five F1 0.52 returns []
+ABB 23 none F1 0.696 returns []
+ABB 24 five F1 0.567 returns []
+ABB 24 none F1 0.821 returns []
+ABB 25 five F1 0.503 returns []
+ABB 25 none F1 0.821 returns []
+ABB 26 five F1 0.66 returns []
+ABB 26 none F1 0.799 returns []
+ABB 27 five F1 0.566 returns []
+ABB 27 none F1 0.773 returns []
+ABB 28 five F1 0.513 returns []
+ABB 28 none F1 0.764 returns []
+ABB 29 five F1 0.497 returns []
+ABB 29 none F1 0.804 returns []
+ABA 0 five F1 0.553 returns [('A2', 0.117)]
+ABA 0 none F1 0.727 returns [('A2', -0.002)]
+ABA 1 five F1 0.63 returns [('A2', -0.009)]
+ABA 1 none F1 0.779 returns [('A2', 0.082)]
+ABA 2 five F1 0.551 returns [('A2', 0.051)]
+ABA 2 none F1 0.811 returns [('A2', 0.3)]
+ABA 3 five F1 0.566 returns [('A2', -0.047)]
+ABA 3 none F1 0.758 returns [('A2', -0.029)]
+ABA 4 five F1 0.571 returns [('A2', -0.124)]
+ABA 4 none F1 0.789 returns [('A2', 0.09)]
+ABA 5 five F1 0.494 returns [('A2', -0.185)]
+ABA 5 none F1 0.652 returns [('A2', 0.02)]
+ABA 6 five F1 0.561 returns [('A2', 0.092)]
+ABA 6 none F1 0.722 returns [('A2', -0.037)]
+ABA 7 five F1 0.591 returns [('A2', -0.038)]
+ABA 7 none F1 0.795 returns [('A2', 0.256)]
+ABA 8 five F1 0.585 returns [('A2', 0.006)]
+ABA 8 none F1 0.816 returns [('A2', 0.163)]
+ABA 9 five F1 0.582 returns [('A2', 0.161)]
+ABA 9 none F1 0.821 returns [('A2', 0.155)]
+ABA 10 five F1 0.585 returns [('A2', -0.074)]
+ABA 10 none F1 0.802 returns [('A2', 0.022)]
+ABA 11 five F1 0.526 returns [('A2', -0.089)]
+ABA 11 none F1 0.816 returns [('A2', 0.274)]
+ABA 12 five F1 0.561 returns [('A2', -0.111)]
+ABA 12 none F1 0.82 returns [('A2', 0.193)]
+ABA 13 five F1 0.558 returns [('A2', 0.122)]
+ABA 13 none F1 0.733 returns [('A2', 0.078)]
+ABA 14 five F1 0.542 returns [('A2', -0.067)]
+ABA 14 none F1 0.806 returns [('A2', 0.279)]
+ABA 15 five F1 0.551 returns [('A2', -0.179)]
+ABA 15 none F1 0.821 returns [('A2', 0.118)]
+ABA 16 five F1 0.569 returns [('A2', 0.04)]
+ABA 16 none F1 0.84 returns [('A2', 0.032)]
+ABA 17 five F1 0.551 returns [('A2', -0.071)]
+ABA 17 none F1 0.785 returns [('A2', 0.094)]
+ABA 18 five F1 0.581 returns [('A2', 0.046)]
+ABA 18 none F1 0.652 returns [('A2', -0.04)]
+ABA 19 five F1 0.51 returns [('A2', -0.017)]
+ABA 19 none F1 0.75 returns [('A2', -0.069)]
+ABA 20 five F1 0.578 returns [('A2', 0.109)]
+ABA 20 none F1 0.733 returns [('A2', -0.008)]
+ABA 21 five F1 0.551 returns [('A2', -0.033)]
+ABA 21 none F1 0.785 returns [('A2', 0.066)]
+ABA 22 five F1 0.564 returns [('A2', -0.11)]
+ABA 22 none F1 0.819 returns [('A2', 0.198)]
+ABA 23 five F1 0.564 returns [('A2', 0.022)]
+ABA 23 none F1 0.632 returns [('A2', -0.226)]
+ABA 24 five F1 0.591 returns [('A2', 0.005)]
+ABA 24 none F1 0.818 returns [('A2', 0.209)]
+ABA 25 five F1 0.554 returns [('A2', -0.024)]
+ABA 25 none F1 0.815 returns [('A2', 0.134)]
+ABA 26 five F1 0.642 returns [('A2', -0.021)]
+ABA 26 none F1 0.799 returns [('A2', 0.129)]
+ABA 27 five F1 0.575 returns [('A2', 0.0)]
+ABA 27 none F1 0.779 returns [('A2', 0.327)]
+ABA 28 five F1 0.562 returns [('A2', 0.039)]
+ABA 28 none F1 0.721 returns [('A2', -0.085)]
+ABA 29 five F1 0.563 returns [('A2', -0.059)]
+ABA 29 none F1 0.773 returns [('A2', 0.111)]
+ABABA 0 five F1 0.554 returns [('A2', 0.117), ('B2', -0.002), ('A3', -0.028)]
+ABABA 0 none F1 0.761 returns [('A2', -0.002), ('B2', 0.236), ('A3', 0.248)]
+ABABA 1 five F1 0.63 returns [('A2', -0.009), ('B2', 0.065), ('A3', 0.029)]
+ABABA 1 none F1 0.787 returns [('A2', 0.082), ('B2', 0.106), ('A3', 0.085)]
+ABABA 2 five F1 0.567 returns [('A2', 0.051), ('B2', 0.187), ('A3', -0.007)]
+ABABA 2 none F1 0.814 returns [('A2', 0.3), ('B2', 0.094), ('A3', 0.139)]
+ABABA 3 five F1 0.578 returns [('A2', -0.047), ('B2', -0.047), ('A3', 0.014)]
+ABABA 3 none F1 0.776 returns [('A2', -0.029), ('B2', 0.183), ('A3', 0.073)]
+ABABA 4 five F1 0.569 returns [('A2', -0.124), ('B2', -0.262), ('A3', 0.072)]
+ABABA 4 none F1 0.803 returns [('A2', 0.09), ('B2', 0.187), ('A3', 0.115)]
+ABABA 5 five F1 0.518 returns [('A2', -0.185), ('B2', 0.014), ('A3', -0.087)]
+ABABA 5 none F1 0.658 returns [('A2', 0.02), ('B2', -0.001), ('A3', -0.24)]
+ABABA 6 five F1 0.559 returns [('A2', 0.092), ('B2', -0.319), ('A3', -0.023)]
+ABABA 6 none F1 0.747 returns [('A2', -0.037), ('B2', 0.043), ('A3', 0.152)]
+ABABA 7 five F1 0.586 returns [('A2', -0.038), ('B2', -0.002), ('A3', 0.019)]
+ABABA 7 none F1 0.8 returns [('A2', 0.256), ('B2', 0.223), ('A3', 0.105)]
+ABABA 8 five F1 0.588 returns [('A2', 0.006), ('B2', -0.034), ('A3', -0.08)]
+ABABA 8 none F1 0.821 returns [('A2', 0.163), ('B2', 0.151), ('A3', 0.096)]
+ABABA 9 five F1 0.585 returns [('A2', 0.161), ('B2', 0.009), ('A3', 0.185)]
+ABABA 9 none F1 0.818 returns [('A2', 0.155), ('B2', 0.125), ('A3', 0.191)]
+ABABA 10 five F1 0.585 returns [('A2', -0.074), ('B2', -0.059), ('A3', 0.088)]
+ABABA 10 none F1 0.809 returns [('A2', 0.022), ('B2', 0.08), ('A3', 0.049)]
+ABABA 11 five F1 0.552 returns [('A2', -0.089), ('B2', 0.11), ('A3', 0.273)]
+ABABA 11 none F1 0.82 returns [('A2', 0.274), ('B2', 0.133), ('A3', 0.091)]
+ABABA 12 five F1 0.559 returns [('A2', -0.111), ('B2', -0.022), ('A3', -0.012)]
+ABABA 12 none F1 0.821 returns [('A2', 0.193), ('B2', 0.268), ('A3', 0.103)]
+ABABA 13 five F1 0.559 returns [('A2', 0.122), ('B2', -0.034), ('A3', -0.135)]
+ABABA 13 none F1 0.763 returns [('A2', 0.078), ('B2', 0.11), ('A3', 0.344)]
+ABABA 14 five F1 0.552 returns [('A2', -0.067), ('B2', 0.222), ('A3', 0.196)]
+ABABA 14 none F1 0.814 returns [('A2', 0.279), ('B2', 0.081), ('A3', 0.044)]
+ABABA 15 five F1 0.549 returns [('A2', -0.179), ('B2', 0.041), ('A3', 0.026)]
+ABABA 15 none F1 0.822 returns [('A2', 0.118), ('B2', 0.257), ('A3', 0.101)]
+ABABA 16 five F1 0.573 returns [('A2', 0.04), ('B2', 0.136), ('A3', 0.024)]
+ABABA 16 none F1 0.839 returns [('A2', 0.032), ('B2', 0.111), ('A3', 0.007)]
+ABABA 17 five F1 0.553 returns [('A2', -0.071), ('B2', -0.085), ('A3', -0.039)]
+ABABA 17 none F1 0.793 returns [('A2', 0.094), ('B2', 0.197), ('A3', 0.123)]
+ABABA 18 five F1 0.591 returns [('A2', 0.046), ('B2', -0.073), ('A3', 0.241)]
+ABABA 18 none F1 0.676 returns [('A2', -0.04), ('B2', 0.173), ('A3', 0.11)]
+ABABA 19 five F1 0.529 returns [('A2', -0.017), ('B2', -0.23), ('A3', 0.091)]
+ABABA 19 none F1 0.763 returns [('A2', -0.069), ('B2', 0.097), ('A3', 0.199)]
+ABABA 20 five F1 0.582 returns [('A2', 0.109), ('B2', 0.114), ('A3', 0.085)]
+ABABA 20 none F1 0.747 returns [('A2', -0.008), ('B2', 0.21), ('A3', -0.111)]
+ABABA 21 five F1 0.55 returns [('A2', -0.033), ('B2', -0.149), ('A3', -0.057)]
+ABABA 21 none F1 0.803 returns [('A2', 0.066), ('B2', 0.076), ('A3', 0.313)]
+ABABA 22 five F1 0.566 returns [('A2', -0.11), ('B2', -0.062), ('A3', -0.048)]
+ABABA 22 none F1 0.821 returns [('A2', 0.198), ('B2', 0.231), ('A3', 0.088)]
+ABABA 23 five F1 0.561 returns [('A2', 0.022), ('B2', -0.085), ('A3', -0.048)]
+ABABA 23 none F1 0.663 returns [('A2', -0.226), ('B2', 0.07), ('A3', -0.096)]
+ABABA 24 five F1 0.596 returns [('A2', 0.005), ('B2', -0.022), ('A3', 0.16)]
+ABABA 24 none F1 0.825 returns [('A2', 0.209), ('B2', 0.089), ('A3', 0.139)]
+ABABA 25 five F1 0.551 returns [('A2', -0.024), ('B2', -0.134), ('A3', -0.04)]
+ABABA 25 none F1 0.817 returns [('A2', 0.134), ('B2', 0.069), ('A3', 0.1)]
+ABABA 26 five F1 0.634 returns [('A2', -0.021), ('B2', 0.091), ('A3', -0.061)]
+ABABA 26 none F1 0.804 returns [('A2', 0.129), ('B2', 0.109), ('A3', 0.097)]
+ABABA 27 five F1 0.577 returns [('A2', 0.0), ('B2', -0.139), ('A3', 0.032)]
+ABABA 27 none F1 0.797 returns [('A2', 0.327), ('B2', 0.069), ('A3', 0.094)]
+ABABA 28 five F1 0.577 returns [('A2', 0.039), ('B2', 0.003), ('A3', -0.024)]
+ABABA 28 none F1 0.733 returns [('A2', -0.085), ('B2', 0.051), ('A3', -0.03)]
+ABABA 29 five F1 0.576 returns [('A2', -0.059), ('B2', -0.068), ('A3', -0.054)]
+ABABA 29 none F1 0.762 returns [('A2', 0.111), ('B2', 0.133), ('A3', -0.023)]
+6 · Recurring drift concluído em 32.8 minutos.
+
+[2026-12-04T20:53:34] 7 · Rule budget iniciado
+AAA seed 0 [(5, 0.5658, 5), (10, 0.6553, 10), (20, 0.66, 20), (None, 0.7519, 67)]
+AAA seed 1 [(5, 0.6502, 5), (10, 0.6964, 10), (20, 0.7293, 20), (None, 0.6526, 60)]
+AAA seed 2 [(5, 0.5096, 5), (10, 0.654, 10), (20, 0.7824, 20), (None, 0.8163, 67)]
+AAA seed 3 [(5, 0.5926, 5), (10, 0.6944, 10), (20, 0.7021, 20), (None, 0.6631, 65)]
+AAA seed 4 [(5, 0.5841, 5), (10, 0.7007, 10), (20, 0.76, 20), (None, 0.784, 67)]
+AAA seed 5 [(5, 0.5328, 5), (10, 0.7398, 10), (20, 0.7603, 20), (None, 0.4617, 63)]
+AAA seed 6 [(5, 0.5771, 5), (10, 0.6663, 10), (20, 0.7064, 20), (None, 0.5605, 53)]
+AAA seed 7 [(5, 0.5858, 5), (10, 0.6791, 10), (20, 0.7039, 20), (None, 0.783, 59)]
+AAA seed 8 [(5, 0.6327, 5), (10, 0.7029, 10), (20, 0.8058, 20), (None, 0.6921, 54)]
+AAA seed 9 [(5, 0.6357, 5), (10, 0.6854, 10), (20, 0.5983, 20), (None, 0.8117, 65)]
+AAA seed 10 [(5, 0.6107, 5), (10, 0.7261, 10), (20, 0.7309, 20), (None, 0.8072, 64)]
+AAA seed 11 [(5, 0.5536, 5), (10, 0.646, 10), (20, 0.7347, 20), (None, 0.814, 58)]
+AAA seed 12 [(5, 0.5548, 5), (10, 0.6548, 10), (20, 0.6552, 20), (None, 0.796, 65)]
+AAA seed 13 [(5, 0.5722, 5), (10, 0.6418, 10), (20, 0.7411, 20), (None, 0.533, 64)]
+AAA seed 14 [(5, 0.5263, 5), (10, 0.6916, 10), (20, 0.6834, 20), (None, 0.6669, 63)]
+AAA seed 15 [(5, 0.5854, 5), (10, 0.6469, 10), (20, 0.713, 20), (None, 0.7346, 60)]
+AAA seed 16 [(5, 0.5756, 5), (10, 0.669, 10), (20, 0.8186, 20), (None, 0.7556, 61)]
+AAA seed 17 [(5, 0.5584, 5), (10, 0.7084, 10), (20, 0.705, 20), (None, 0.8088, 62)]
+AAA seed 18 [(5, 0.625, 5), (10, 0.6493, 10), (20, 0.629, 20), (None, 0.4518, 59)]
+AAA seed 19 [(5, 0.5661, 5), (10, 0.6961, 10), (20, 0.7389, 20), (None, 0.7488, 65)]
+AAA seed 20 [(5, 0.5714, 5), (10, 0.6614, 10), (20, 0.7964, 20), (None, 0.6245, 68)]
+AAA seed 21 [(5, 0.5157, 5), (10, 0.6549, 10), (20, 0.7896, 19), (None, 0.5795, 54)]
+AAA seed 22 [(5, 0.5633, 5), (10, 0.6854, 10), (20, 0.5557, 20), (None, 0.7991, 75)]
+AAA seed 23 [(5, 0.5904, 5), (10, 0.675, 10), (20, 0.6722, 20), (None, 0.5071, 65)]
+AAA seed 24 [(5, 0.5907, 5), (10, 0.6504, 10), (20, 0.7411, 20), (None, 0.8152, 73)]
+AAA seed 25 [(5, 0.5815, 5), (10, 0.6769, 10), (20, 0.8153, 20), (None, 0.8225, 71)]
+AAA seed 26 [(5, 0.5578, 5), (10, 0.6717, 10), (20, 0.7405, 20), (None, 0.7491, 62)]
+AAA seed 27 [(5, 0.5752, 5), (10, 0.6686, 10), (20, 0.6569, 20), (None, 0.714, 67)]
+AAA seed 28 [(5, 0.5917, 5), (10, 0.6628, 10), (20, 0.7953, 20), (None, 0.5142, 63)]
+AAA seed 29 [(5, 0.6107, 5), (10, 0.6589, 10), (20, 0.63, 20), (None, 0.724, 62)]
+ABB seed 0 [(5, 0.5285, 5), (10, 0.703, 10), (20, 0.6886, 20), (None, 0.7508, 88)]
+ABB seed 1 [(5, 0.6046, 5), (10, 0.648, 10), (20, 0.644, 20), (None, 0.7495, 83)]
+ABB seed 2 [(5, 0.5567, 5), (10, 0.7309, 10), (20, 0.7651, 20), (None, 0.8149, 90)]
+ABB seed 3 [(5, 0.531, 5), (10, 0.5973, 10), (20, 0.5931, 20), (None, 0.7476, 83)]
+ABB seed 4 [(5, 0.5476, 5), (10, 0.6375, 10), (20, 0.7042, 20), (None, 0.7888, 80)]
+ABB seed 5 [(5, 0.433, 5), (10, 0.7232, 10), (20, 0.7549, 20), (None, 0.7176, 89)]
+ABB seed 6 [(5, 0.5225, 5), (10, 0.6049, 10), (20, 0.7778, 20), (None, 0.7629, 82)]
+ABB seed 7 [(5, 0.5625, 5), (10, 0.637, 10), (20, 0.6336, 20), (None, 0.8134, 76)]
+ABB seed 8 [(5, 0.5583, 5), (10, 0.6384, 10), (20, 0.7711, 20), (None, 0.808, 88)]
+ABB seed 9 [(5, 0.524, 5), (10, 0.5726, 10), (20, 0.5259, 20), (None, 0.8239, 95)]
+ABB seed 10 [(5, 0.5562, 5), (10, 0.6955, 10), (20, 0.7771, 19), (None, 0.8126, 80)]
+ABB seed 11 [(5, 0.4553, 5), (10, 0.4631, 10), (20, 0.7624, 20), (None, 0.8159, 84)]
+ABB seed 12 [(5, 0.5592, 5), (10, 0.6336, 10), (20, 0.5413, 20), (None, 0.8261, 103)]
+ABB seed 13 [(5, 0.5323, 5), (10, 0.5343, 10), (20, 0.7198, 20), (None, 0.7024, 84)]
+ABB seed 14 [(5, 0.5446, 5), (10, 0.5387, 10), (20, 0.6205, 20), (None, 0.7947, 92)]
+ABB seed 15 [(5, 0.5051, 5), (10, 0.6145, 10), (20, 0.7604, 20), (None, 0.821, 89)]
+ABB seed 16 [(5, 0.5364, 5), (10, 0.6655, 10), (20, 0.8017, 20), (None, 0.8419, 89)]
+ABB seed 17 [(5, 0.5105, 5), (10, 0.6289, 10), (20, 0.5506, 20), (None, 0.7789, 80)]
+ABB seed 18 [(5, 0.5362, 5), (10, 0.6259, 10), (20, 0.7431, 20), (None, 0.7023, 90)]
+ABB seed 19 [(5, 0.4086, 5), (10, 0.5894, 10), (20, 0.8118, 20), (None, 0.7775, 80)]
+ABB seed 20 [(5, 0.5828, 5), (10, 0.7105, 10), (20, 0.7407, 20), (None, 0.7629, 88)]
+ABB seed 21 [(5, 0.57, 5), (10, 0.6876, 10), (20, 0.7525, 20), (None, 0.7821, 76)]
+ABB seed 22 [(5, 0.5493, 5), (10, 0.6733, 10), (20, 0.5112, 20), (None, 0.8246, 90)]
+ABB seed 23 [(5, 0.52, 5), (10, 0.6248, 10), (20, 0.7321, 20), (None, 0.696, 85)]
+ABB seed 24 [(5, 0.5667, 5), (10, 0.6335, 10), (20, 0.6896, 20), (None, 0.8212, 85)]
+ABB seed 25 [(5, 0.5025, 5), (10, 0.5916, 10), (20, 0.7927, 20), (None, 0.8215, 92)]
+ABB seed 26 [(5, 0.6602, 5), (10, 0.5654, 10), (20, 0.6594, 20), (None, 0.799, 82)]
+ABB seed 27 [(5, 0.5655, 5), (10, 0.6165, 10), (20, 0.5505, 20), (None, 0.7729, 83)]
+ABB seed 28 [(5, 0.5132, 5), (10, 0.6013, 10), (20, 0.7998, 20), (None, 0.7641, 77)]
+ABB seed 29 [(5, 0.4973, 5), (10, 0.5373, 10), (20, 0.5485, 20), (None, 0.8042, 80)]
+ABA seed 0 [(5, 0.5525, 5), (10, 0.6664, 10), (20, 0.6851, 20), (None, 0.7266, 83)]
+ABA seed 1 [(5, 0.6303, 5), (10, 0.6949, 10), (20, 0.6815, 20), (None, 0.7794, 81)]
+ABA seed 2 [(5, 0.5513, 5), (10, 0.6742, 10), (20, 0.7537, 20), (None, 0.8115, 89)]
+ABA seed 3 [(5, 0.5656, 5), (10, 0.6391, 10), (20, 0.6512, 20), (None, 0.7578, 80)]
+ABA seed 4 [(5, 0.5711, 5), (10, 0.6844, 10), (20, 0.7191, 20), (None, 0.7888, 79)]
+ABA seed 5 [(5, 0.4936, 5), (10, 0.7093, 10), (20, 0.7479, 20), (None, 0.6518, 84)]
+ABA seed 6 [(5, 0.5606, 5), (10, 0.6329, 10), (20, 0.7102, 20), (None, 0.7222, 76)]
+ABA seed 7 [(5, 0.5914, 5), (10, 0.6946, 10), (20, 0.6753, 20), (None, 0.7952, 74)]
+ABA seed 8 [(5, 0.5848, 5), (10, 0.6622, 10), (20, 0.7857, 20), (None, 0.8159, 82)]
+ABA seed 9 [(5, 0.5822, 5), (10, 0.6628, 10), (20, 0.5606, 20), (None, 0.8212, 91)]
+ABA seed 10 [(5, 0.5854, 5), (10, 0.6893, 10), (20, 0.7247, 20), (None, 0.8019, 83)]
+ABA seed 11 [(5, 0.5259, 5), (10, 0.5542, 10), (20, 0.7419, 20), (None, 0.8161, 79)]
+ABA seed 12 [(5, 0.5606, 5), (10, 0.6367, 10), (20, 0.5953, 20), (None, 0.8196, 96)]
+ABA seed 13 [(5, 0.5576, 5), (10, 0.5903, 9), (20, 0.705, 20), (None, 0.7328, 77)]
+ABA seed 14 [(5, 0.5417, 5), (10, 0.6069, 10), (20, 0.6498, 20), (None, 0.8057, 83)]
+ABA seed 15 [(5, 0.5505, 5), (10, 0.6236, 10), (20, 0.7221, 20), (None, 0.8213, 87)]
+ABA seed 16 [(5, 0.5693, 5), (10, 0.6486, 10), (20, 0.7868, 20), (None, 0.8396, 82)]
+ABA seed 17 [(5, 0.5511, 5), (10, 0.6743, 10), (20, 0.5905, 20), (None, 0.7848, 77)]
+ABA seed 18 [(5, 0.5807, 5), (10, 0.6445, 10), (20, 0.6894, 20), (None, 0.6524, 80)]
+ABA seed 19 [(5, 0.5101, 5), (10, 0.6377, 10), (20, 0.764, 20), (None, 0.75, 74)]
+ABA seed 20 [(5, 0.5783, 5), (10, 0.6623, 9), (20, 0.7443, 20), (None, 0.7329, 77)]
+ABA seed 21 [(5, 0.5508, 5), (10, 0.6486, 10), (20, 0.7399, 20), (None, 0.7847, 74)]
+ABA seed 22 [(5, 0.5638, 5), (10, 0.6624, 10), (20, 0.5812, 20), (None, 0.8195, 88)]
+ABA seed 23 [(5, 0.5635, 5), (10, 0.6451, 9), (20, 0.7, 20), (None, 0.6324, 85)]
+ABA seed 24 [(5, 0.5909, 5), (10, 0.6356, 10), (20, 0.7171, 20), (None, 0.8177, 86)]
+ABA seed 25 [(5, 0.5545, 5), (10, 0.6295, 10), (20, 0.7883, 20), (None, 0.8152, 79)]
+ABA seed 26 [(5, 0.6417, 5), (10, 0.5875, 10), (20, 0.7034, 20), (None, 0.7991, 82)]
+ABA seed 27 [(5, 0.5751, 5), (10, 0.6283, 10), (20, 0.6183, 20), (None, 0.7786, 80)]
+ABA seed 28 [(5, 0.5616, 5), (10, 0.6305, 10), (20, 0.7787, 20), (None, 0.7206, 73)]
+ABA seed 29 [(5, 0.563, 5), (10, 0.6135, 10), (20, 0.6081, 20), (None, 0.7732, 78)]
+ABABA seed 0 [(5, 0.5539, 5), (10, 0.6765, 10), (20, 0.6966, 20), (None, 0.7608, 94)]
+ABABA seed 1 [(5, 0.6305, 5), (10, 0.6752, 10), (20, 0.6705, 20), (None, 0.7865, 93)]
+ABABA seed 2 [(5, 0.567, 5), (10, 0.6811, 10), (20, 0.7541, 20), (None, 0.8136, 101)]
+ABABA seed 3 [(5, 0.5778, 5), (10, 0.6301, 10), (20, 0.6831, 20), (None, 0.7763, 93)]
+ABABA seed 4 [(5, 0.5686, 5), (10, 0.6711, 10), (20, 0.6956, 20), (None, 0.8032, 94)]
+ABABA seed 5 [(5, 0.5182, 5), (10, 0.7085, 10), (20, 0.7487, 20), (None, 0.6584, 100)]
+ABABA seed 6 [(5, 0.5592, 5), (10, 0.639, 10), (20, 0.7226, 20), (None, 0.7474, 96)]
+ABABA seed 7 [(5, 0.5858, 5), (10, 0.6726, 10), (20, 0.6617, 20), (None, 0.8003, 98)]
+ABABA seed 8 [(5, 0.5876, 5), (10, 0.6803, 10), (20, 0.7847, 20), (None, 0.8209, 98)]
+ABABA seed 9 [(5, 0.5846, 5), (10, 0.6515, 10), (20, 0.5706, 20), (None, 0.818, 104)]
+ABABA seed 10 [(5, 0.5851, 5), (10, 0.6917, 10), (20, 0.7455, 20), (None, 0.8094, 92)]
+ABABA seed 11 [(5, 0.5524, 5), (10, 0.6245, 10), (20, 0.7343, 20), (None, 0.8199, 88)]
+ABABA seed 12 [(5, 0.559, 5), (10, 0.6337, 10), (20, 0.6087, 20), (None, 0.8215, 108)]
+ABABA seed 13 [(5, 0.5594, 5), (10, 0.6229, 10), (20, 0.7305, 20), (None, 0.7625, 89)]
+ABABA seed 14 [(5, 0.5524, 5), (10, 0.6398, 10), (20, 0.6356, 20), (None, 0.8144, 101)]
+ABABA seed 15 [(5, 0.549, 5), (10, 0.6301, 10), (20, 0.7245, 20), (None, 0.8217, 101)]
+ABABA seed 16 [(5, 0.5732, 5), (10, 0.6524, 10), (20, 0.7826, 20), (None, 0.8387, 93)]
+ABABA seed 17 [(5, 0.5533, 5), (10, 0.6456, 10), (20, 0.5872, 20), (None, 0.7927, 92)]
+ABABA seed 18 [(5, 0.591, 5), (10, 0.656, 10), (20, 0.7092, 20), (None, 0.6758, 93)]
+ABABA seed 19 [(5, 0.5289, 5), (10, 0.6353, 10), (20, 0.7614, 20), (None, 0.7632, 88)]
+ABABA seed 20 [(5, 0.5821, 5), (10, 0.6643, 10), (20, 0.7593, 20), (None, 0.7469, 88)]
+ABABA seed 21 [(5, 0.5505, 5), (10, 0.6394, 10), (20, 0.7488, 20), (None, 0.8033, 87)]
+ABABA seed 22 [(5, 0.566, 5), (10, 0.6698, 10), (20, 0.548, 20), (None, 0.8206, 107)]
+ABABA seed 23 [(5, 0.5613, 5), (10, 0.6499, 10), (20, 0.7074, 20), (None, 0.6632, 89)]
+ABABA seed 24 [(5, 0.5958, 5), (10, 0.6377, 10), (20, 0.7079, 20), (None, 0.8246, 95)]
+ABABA seed 25 [(5, 0.5509, 5), (10, 0.6252, 10), (20, 0.7803, 20), (None, 0.8167, 93)]
+ABABA seed 26 [(5, 0.6337, 5), (10, 0.6014, 10), (20, 0.6795, 20), (None, 0.8038, 91)]
+ABABA seed 27 [(5, 0.5773, 5), (10, 0.617, 10), (20, 0.5921, 20), (None, 0.7969, 93)]
+ABABA seed 28 [(5, 0.5768, 5), (10, 0.67, 10), (20, 0.7665, 20), (None, 0.7333, 85)]
+ABABA seed 29 [(5, 0.576, 5), (10, 0.6403, 10), (20, 0.6113, 20), (None, 0.762, 90)]
+Saved 480 runs to <local-study-directory>/results/7_rule_budget/full
+7 · Rule budget concluído em 5.1 minutos.
+
+[2026-12-04T20:58:38] 8 · Retention policies iniciado
+ABA 0 support F1=0.5525
+ABA 0 lru F1=0.6549
+ABA 0 fifo F1=0.6590
+ABA 1 support F1=0.6303
+ABA 1 lru F1=0.6608
+ABA 1 fifo F1=0.6694
+ABA 2 support F1=0.5513
+ABA 2 lru F1=0.6544
+ABA 2 fifo F1=0.6595
+ABA 3 support F1=0.5656
+ABA 3 lru F1=0.6482
+ABA 3 fifo F1=0.6603
+ABA 4 support F1=0.5711
+ABA 4 lru F1=0.6612
+ABA 4 fifo F1=0.6561
+ABA 5 support F1=0.4936
+ABA 5 lru F1=0.6731
+ABA 5 fifo F1=0.6675
+ABA 6 support F1=0.5606
+ABA 6 lru F1=0.6629
+ABA 6 fifo F1=0.6670
+ABA 7 support F1=0.5914
+ABA 7 lru F1=0.6659
+ABA 7 fifo F1=0.6657
+ABA 8 support F1=0.5848
+ABA 8 lru F1=0.6657
+ABA 8 fifo F1=0.6679
+ABA 9 support F1=0.5822
+ABA 9 lru F1=0.6699
+ABA 9 fifo F1=0.6707
+ABA 10 support F1=0.5854
+ABA 10 lru F1=0.6553
+ABA 10 fifo F1=0.6658
+ABA 11 support F1=0.5259
+ABA 11 lru F1=0.6530
+ABA 11 fifo F1=0.6549
+ABA 12 support F1=0.5606
+ABA 12 lru F1=0.6635
+ABA 12 fifo F1=0.6689
+ABA 13 support F1=0.5576
+ABA 13 lru F1=0.6656
+ABA 13 fifo F1=0.6658
+ABA 14 support F1=0.5417
+ABA 14 lru F1=0.6606
+ABA 14 fifo F1=0.6654
+ABA 15 support F1=0.5505
+ABA 15 lru F1=0.6668
+ABA 15 fifo F1=0.6736
+ABA 16 support F1=0.5693
+ABA 16 lru F1=0.6621
+ABA 16 fifo F1=0.6740
+ABA 17 support F1=0.5511
+ABA 17 lru F1=0.6600
+ABA 17 fifo F1=0.6634
+ABA 18 support F1=0.5807
+ABA 18 lru F1=0.6716
+ABA 18 fifo F1=0.6737
+ABA 19 support F1=0.5101
+ABA 19 lru F1=0.6578
+ABA 19 fifo F1=0.6559
+ABA 20 support F1=0.5783
+ABA 20 lru F1=0.6579
+ABA 20 fifo F1=0.6635
+ABA 21 support F1=0.5508
+ABA 21 lru F1=0.6652
+ABA 21 fifo F1=0.6628
+ABA 22 support F1=0.5638
+ABA 22 lru F1=0.6610
+ABA 22 fifo F1=0.6680
+ABA 23 support F1=0.5635
+ABA 23 lru F1=0.6668
+ABA 23 fifo F1=0.6688
+ABA 24 support F1=0.5909
+ABA 24 lru F1=0.6601
+ABA 24 fifo F1=0.6600
+ABA 25 support F1=0.5545
+ABA 25 lru F1=0.6627
+ABA 25 fifo F1=0.6654
+ABA 26 support F1=0.6417
+ABA 26 lru F1=0.6650
+ABA 26 fifo F1=0.6707
+ABA 27 support F1=0.5751
+ABA 27 lru F1=0.6568
+ABA 27 fifo F1=0.6663
+ABA 28 support F1=0.5616
+ABA 28 lru F1=0.6570
+ABA 28 fifo F1=0.6600
+ABA 29 support F1=0.5630
+ABA 29 lru F1=0.6650
+ABA 29 fifo F1=0.6606
+ABABA 0 support F1=0.5539
+ABABA 0 lru F1=0.6472
+ABABA 0 fifo F1=0.6553
+ABABA 1 support F1=0.6305
+ABABA 1 lru F1=0.6546
+ABABA 1 fifo F1=0.6584
+ABABA 2 support F1=0.5670
+ABABA 2 lru F1=0.6512
+ABABA 2 fifo F1=0.6577
+ABABA 3 support F1=0.5778
+ABABA 3 lru F1=0.6471
+ABABA 3 fifo F1=0.6565
+ABABA 4 support F1=0.5686
+ABABA 4 lru F1=0.6582
+ABABA 4 fifo F1=0.6561
+ABABA 5 support F1=0.5182
+ABABA 5 lru F1=0.6671
+ABABA 5 fifo F1=0.6619
+ABABA 6 support F1=0.5592
+ABABA 6 lru F1=0.6577
+ABABA 6 fifo F1=0.6645
+ABABA 7 support F1=0.5858
+ABABA 7 lru F1=0.6533
+ABABA 7 fifo F1=0.6583
+ABABA 8 support F1=0.5876
+ABABA 8 lru F1=0.6591
+ABABA 8 fifo F1=0.6631
+ABABA 9 support F1=0.5846
+ABABA 9 lru F1=0.6616
+ABABA 9 fifo F1=0.6624
+ABABA 10 support F1=0.5851
+ABABA 10 lru F1=0.6553
+ABABA 10 fifo F1=0.6620
+ABABA 11 support F1=0.5524
+ABABA 11 lru F1=0.6513
+ABABA 11 fifo F1=0.6543
+ABABA 12 support F1=0.5590
+ABABA 12 lru F1=0.6623
+ABABA 12 fifo F1=0.6615
+ABABA 13 support F1=0.5594
+ABABA 13 lru F1=0.6551
+ABABA 13 fifo F1=0.6575
+ABABA 14 support F1=0.5524
+ABABA 14 lru F1=0.6539
+ABABA 14 fifo F1=0.6573
+ABABA 15 support F1=0.5490
+ABABA 15 lru F1=0.6603
+ABABA 15 fifo F1=0.6618
+ABABA 16 support F1=0.5732
+ABABA 16 lru F1=0.6581
+ABABA 16 fifo F1=0.6659
+ABABA 17 support F1=0.5533
+ABABA 17 lru F1=0.6542
+ABABA 17 fifo F1=0.6548
+ABABA 18 support F1=0.5910
+ABABA 18 lru F1=0.6652
+ABABA 18 fifo F1=0.6691
+ABABA 19 support F1=0.5289
+ABABA 19 lru F1=0.6535
+ABABA 19 fifo F1=0.6512
+ABABA 20 support F1=0.5821
+ABABA 20 lru F1=0.6557
+ABABA 20 fifo F1=0.6597
+ABABA 21 support F1=0.5505
+ABABA 21 lru F1=0.6549
+ABABA 21 fifo F1=0.6580
+ABABA 22 support F1=0.5660
+ABABA 22 lru F1=0.6516
+ABABA 22 fifo F1=0.6614
+ABABA 23 support F1=0.5613
+ABABA 23 lru F1=0.6591
+ABABA 23 fifo F1=0.6603
+ABABA 24 support F1=0.5958
+ABABA 24 lru F1=0.6561
+ABABA 24 fifo F1=0.6574
+ABABA 25 support F1=0.5509
+ABABA 25 lru F1=0.6553
+ABABA 25 fifo F1=0.6632
+ABABA 26 support F1=0.6337
+ABABA 26 lru F1=0.6551
+ABABA 26 fifo F1=0.6587
+ABABA 27 support F1=0.5773
+ABABA 27 lru F1=0.6567
+ABABA 27 fifo F1=0.6624
+ABABA 28 support F1=0.5768
+ABABA 28 lru F1=0.6511
+ABABA 28 fifo F1=0.6545
+ABABA 29 support F1=0.5760
+ABABA 29 lru F1=0.6543
+ABABA 29 fifo F1=0.6557
+8 · Retention policies concluído em 5.0 minutos.
+
+[2026-12-04T21:03:36] Statistical comparison iniciado
+
+ABA: 30 seeds; Friedman p=2.004e-11
+fifo - support: Δ=+0.0997, 95% CI [+0.0900, +0.1094], Holm p=1.118e-08
+lru - support: Δ=+0.0964, 95% CI [+0.0858, +0.1068], Holm p=1.118e-08
+fifo - lru: Δ=+0.0033, 95% CI [+0.0017, +0.0049], Holm p=0.0007979
+
+ABABA: 30 seeds; Friedman p=2.997e-12
+fifo - support: Δ=+0.0891, 95% CI [+0.0805, +0.0974], Holm p=1.118e-08
+lru - support: Δ=+0.0856, 95% CI [+0.0765, +0.0942], Holm p=1.118e-08
+fifo - lru: Δ=+0.0035, 95% CI [+0.0022, +0.0047], Holm p=3.649e-05
+
+Guardado em <local-study-directory>/analysis/policy_stats.json
+Statistical comparison concluído em 0.0 minutos.
+
+Os cinco pontos comparativos e a análise estatística foram concluídos.
+
+A experiência terminou. Consulta os resultados nesta pasta.
+Prima Enter para fechar esta janela.
+  
+
+Saving session...
+...copying shared history...
+...saving history...truncating history files...
+...completed.
+Deleting expired sessions...      15 completed.
+
+[Process completed]
+

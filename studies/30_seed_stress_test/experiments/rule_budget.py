@@ -3,8 +3,8 @@
 Same generator, phases, seeds and parameters as point 6; only the rule limit
 changes, and the original support-based eviction is kept.
 
-Run from the repository root:
-    python experiments/rule_budget.py --workers 4
+Run from this study directory:
+    python experiments/rule_budget.py --workers 10
     python experiments/rule_budget.py --quick      # one seed, short phases
 """
 

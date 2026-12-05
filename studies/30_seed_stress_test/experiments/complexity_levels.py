@@ -1,7 +1,7 @@
 """Point 4: rule evolution under three levels of data complexity.
 
 Three stationary streams (simple, medium, overlap) of 30,000 samples, each with
-max_rules=5 and without a limit, for five seeds. For the first seed the original
+max_rules=5 and without a limit, for 30 seeds. For the first seed the original
 UnimNeuron-Safe runs next to the instrumented copy and the script stops if their
 predictions differ; the event logs are also only saved for that seed.
 
@@ -10,7 +10,7 @@ Features are scaled with an online min-max that only uses samples already seen.
 Run:          python experiments/complexity_levels.py
 Quick check:  python experiments/complexity_levels.py --quick
 Results:      results/5_complexity/
-The seeds run in parallel, one per processor core.
+The seeds run in parallel, with at most 10 workers by default.
 """
 
 import csv

@@ -6,7 +6,7 @@ return, a fresh Safe model receives the *same* phase as a reset reference.
 All predictions are made before training on their observation.
 
 Run ``python experiments/recurring_drift.py --quick`` for a smoke check or
-``python experiments/recurring_drift.py`` for five paired seeds. Outputs go to
+``python experiments/recurring_drift.py`` for 30 paired seeds. Outputs go to
 results/6_recurring_drift/ (quick outputs to its quick/ subdirectory).
 """
 
