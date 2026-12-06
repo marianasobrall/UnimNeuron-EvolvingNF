@@ -1,0 +1,157 @@
+{
+  "max_rules": 10,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "metric": "whole-stream prequential macro-F1",
+  "inference": "Friedman by scenario; paired Wilcoxon; Holm over six pairwise tests; paired bootstrap 95% CI",
+  "bootstrap_repetitions": 20000,
+  "bootstrap_seed": 2026,
+  "scenarios": {
+    "ABA": {
+      "macro_f1": {
+        "support": {
+          "mean": 0.6456796090910246,
+          "sd": 0.03452417193097392
+        },
+        "lru": {
+          "mean": 0.7519309926278931,
+          "sd": 0.01007793755474232
+        },
+        "fifo": {
+          "mean": 0.7374792262839142,
+          "sd": 0.010370379096044352
+        }
+      },
+      "friedman": {
+        "statistic": 56.26666666666665,
+        "p": 6.05129849078181e-13
+      },
+      "pairwise": [
+        {
+          "first": "fifo",
+          "second": "support",
+          "mean_difference": 0.09179961719288927,
+          "ci95": [
+            0.07856057998622516,
+            0.10520250506394882
+          ],
+          "first_better_seeds": 30,
+          "wilcoxon_p": 1.862645149230957e-09,
+          "wilcoxon_p_holm": 1.1175870895385742e-08
+        },
+        {
+          "first": "lru",
+          "second": "support",
+          "mean_difference": 0.10625138353686837,
+          "ci95": [
+            0.0936714309583294,
+            0.11937691984194262
+          ],
+          "first_better_seeds": 30,
+          "wilcoxon_p": 1.862645149230957e-09,
+          "wilcoxon_p_holm": 1.1175870895385742e-08
+        },
+        {
+          "first": "fifo",
+          "second": "lru",
+          "mean_difference": -0.014451766343979084,
+          "ci95": [
+            -0.017789587210771198,
+            -0.011189044715472933
+          ],
+          "first_better_seeds": 2,
+          "wilcoxon_p": 4.6566128730773926e-08,
+          "wilcoxon_p_holm": 4.6566128730773926e-08
+        }
+      ]
+    },
+    "ABABA": {
+      "macro_f1": {
+        "support": {
+          "mean": 0.6510962656210918,
+          "sd": 0.024698017905885473
+        },
+        "lru": {
+          "mean": 0.7450806612963521,
+          "sd": 0.007996290684009144
+        },
+        "fifo": {
+          "mean": 0.7322928870667339,
+          "sd": 0.006975879626167885
+        }
+      },
+      "friedman": {
+        "statistic": 56.26666666666665,
+        "p": 6.05129849078181e-13
+      },
+      "pairwise": [
+        {
+          "first": "fifo",
+          "second": "support",
+          "mean_difference": 0.08119662144564235,
+          "ci95": [
+            0.07187281611666825,
+            0.09018246690615324
+          ],
+          "first_better_seeds": 30,
+          "wilcoxon_p": 1.862645149230957e-09,
+          "wilcoxon_p_holm": 1.1175870895385742e-08
+        },
+        {
+          "first": "lru",
+          "second": "support",
+          "mean_difference": 0.09398439567526039,
+          "ci95": [
+            0.08485822463893358,
+            0.10293064557682384
+          ],
+          "first_better_seeds": 30,
+          "wilcoxon_p": 1.862645149230957e-09,
+          "wilcoxon_p_holm": 1.1175870895385742e-08
+        },
+        {
+          "first": "fifo",
+          "second": "lru",
+          "mean_difference": -0.01278777422961802,
+          "ci95": [
+            -0.015516290177555831,
+            -0.010000365744695372
+          ],
+          "first_better_seeds": 2,
+          "wilcoxon_p": 1.30385160446167e-08,
+          "wilcoxon_p_holm": 2.60770320892334e-08
+        }
+      ]
+    }
+  }
+}
