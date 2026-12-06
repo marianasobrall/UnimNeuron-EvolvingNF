@@ -217,6 +217,9 @@ def run_case(scenario, seed, limit, phase_size, check_instrumentation=False):
 
 
 def plot_windows(rows, phase_size, out):
+    """Macro-F1 and active rules per window of 250 samples for every scenario, mean of the seeds
+    with one SD.
+    """
     fig, axes = plt.subplots(2, 2, figsize=(11, 7), constrained_layout=True)
     for row, scenario in enumerate(("ABA", "ABABA")):
         for column, budget in enumerate(LIMITS):
