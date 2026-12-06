@@ -1,0 +1,4731 @@
+{
+  "protocol": {
+    "scenarios": [
+      "ABA",
+      "ABABA"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "max_rules": 10,
+    "phase_size": 3000,
+    "early": 500,
+    "window": 250,
+    "concepts": {
+      "A": {
+        "x1_range": [
+          0.0,
+          0.6
+        ],
+        "threshold": 0.8
+      },
+      "B": {
+        "x1_range": [
+          0.4,
+          1.0
+        ],
+        "threshold": 1.2
+      }
+    },
+    "recovery_fraction": 0.9,
+    "consecutive_windows": 2,
+    "parameters": {
+      "safe_threshold": 0.07,
+      "min_firing_for_update": 0.05,
+      "tau_merge": 0.62,
+      "drift_sensitivity": 0.35
+    },
+    "normalization": "none"
+  },
+  "versions": {
+    "python": "3.13.3",
+    "numpy": "2.5.4"
+  },
+  "prefix_checked": true,
+  "cases": [
+    {
+      "scenario": "ABA",
+      "seed": 0,
+      "samples": 9000,
+      "data_sha256": "a576c9ea4df4d396014363dad026d1b601ac149564562591673419abab87c1b6",
+      "runs": {
+        "support": {
+          "global_macro_f1": 0.6663941006855225,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.6212812304766328,
+              "early_f1": 0.3877625456572825,
+              "late_f1": 0.5928470072239422,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1390,
+                "update_consequent": 28579,
+                "adapt": 1610,
+                "class_change": 453,
+                "evict": 1370,
+                "resident_evictions": 164,
+                "immediate_evictions": 1206,
+                "merge": 10,
+                "absorbed": 10
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.734049077129761,
+              "early_f1": 0.7234646275188765,
+              "late_f1": 0.7705853929892521,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1878,
+                "evict": 1878,
+                "immediate_evictions": 1878,
+                "update_consequent": 26018,
+                "adapt": 1122,
+                "class_change": 415
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.6189838571624912,
+              "early_f1": 0.5755517826825127,
+              "late_f1": 0.709943148857176,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 1374,
+                "update_consequent": 29794,
+                "class_change": 567,
+                "create": 1626,
+                "evict": 1617,
+                "immediate_evictions": 1562,
+                "merge": 9,
+                "absorbed": 9,
+                "resident_evictions": 55
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15,
+                  1326
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15,
+                  1326
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15
+                ],
+                "dominant_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15,
+                  1326
+                ],
+                "dominance_share": 0.7353333333333334,
+                "activation_share": 0.9047057233758113
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.6777777777777778,
+                "delay": 2750
+              }
+            }
+          ]
+        },
+        "lru": {
+          "global_macro_f1": 0.744333077666411,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7522240641456215,
+              "early_f1": 0.6866894906110592,
+              "late_f1": 0.7530864197530864,
+              "rules_at_end": 10,
+              "events": {
+                "create": 381,
+                "update_consequent": 25703,
+                "adapt": 2619,
+                "class_change": 448,
+                "evict": 371,
+                "resident_evictions": 371
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7301231701799146,
+              "early_f1": 0.713586418788731,
+              "late_f1": 0.7875887718623255,
+              "rules_at_end": 10,
+              "events": {
+                "create": 322,
+                "evict": 322,
+                "resident_evictions": 322,
+                "update_consequent": 27888,
+                "adapt": 2678,
+                "class_change": 558
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7493937564674598,
+              "early_f1": 0.6936051320069079,
+              "late_f1": 0.7735207699492126,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2755,
+                "update_consequent": 27777,
+                "create": 245,
+                "evict": 245,
+                "resident_evictions": 245,
+                "class_change": 373
+              },
+              "cohort": {
+                "original_ids": [
+                  241,
+                  250,
+                  287,
+                  354,
+                  359,
+                  366,
+                  368,
+                  375,
+                  378,
+                  381
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.6777777777777778,
+                "delay": 500
+              }
+            }
+          ]
+        },
+        "fifo": {
+          "global_macro_f1": 0.745845361021884,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7487151826197671,
+              "early_f1": 0.6995192307692308,
+              "late_f1": 0.6972505406240346,
+              "rules_at_end": 10,
+              "events": {
+                "create": 284,
+                "update_consequent": 25154,
+                "adapt": 2716,
+                "class_change": 492,
+                "evict": 274,
+                "resident_evictions": 274
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7492931088054572,
+              "early_f1": 0.783875512295082,
+              "late_f1": 0.7636937470962367,
+              "rules_at_end": 10,
+              "events": {
+                "create": 212,
+                "evict": 212,
+                "resident_evictions": 212,
+                "update_consequent": 27382,
+                "adapt": 2788,
+                "class_change": 638
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7389333303917371,
+              "early_f1": 0.7538200339558574,
+              "late_f1": 0.7481372229005727,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2829,
+                "update_consequent": 27205,
+                "create": 171,
+                "evict": 171,
+                "resident_evictions": 171,
+                "class_change": 548
+              },
+              "cohort": {
+                "original_ids": [
+                  275,
+                  276,
+                  277,
+                  278,
+                  279,
+                  280,
+                  281,
+                  282,
+                  283,
+                  284
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.6777777777777778,
+                "delay": 500
+              }
+            }
+          ]
+        }
+      },
+      "support_matches_points_6_7": true
+    },
+    {
+      "scenario": "ABA",
+      "seed": 1,
+      "samples": 9000,
+      "data_sha256": "655becb4297b04ed2a97c20d5e3141ffb92466f0ec68e6b891f20d7a00ee0e3e",
+      "runs": {
+        "support": {
+          "global_macro_f1": 0.6948584503306778,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.6668095607107329,
+              "early_f1": 0.6113782051282051,
+              "late_f1": 0.5766488413547237,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1169,
+                "update_consequent": 27997,
+                "class_change": 266,
+                "adapt": 1831,
+                "evict": 1148,
+                "resident_evictions": 118,
+                "immediate_evictions": 1030,
+                "merge": 11,
+                "absorbed": 11
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.657354211257557,
+              "early_f1": 0.7551184263348053,
+              "late_f1": 0.7270172621437174,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 1448,
+                "update_consequent": 26123,
+                "create": 1552,
+                "evict": 1529,
+                "immediate_evictions": 1463,
+                "class_change": 291,
+                "merge": 23,
+                "absorbed": 23,
+                "resident_evictions": 66
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7501552877545725,
+              "early_f1": 0.7660508112346194,
+              "late_f1": 0.5824979360773677,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 1793,
+                "update_consequent": 28972,
+                "create": 1207,
+                "evict": 1207,
+                "immediate_evictions": 1207,
+                "class_change": 390
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10,
+                  1143
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10
+                ],
+                "dominance_share": 0.974,
+                "activation_share": 0.9329811009782809
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7228898473244888,
+                "delay": 500
+              }
+            }
+          ]
+        },
+        "lru": {
+          "global_macro_f1": 0.7447206155945015,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7592486956521739,
+              "early_f1": 0.6673051718923279,
+              "late_f1": 0.7865353037766831,
+              "rules_at_end": 10,
+              "events": {
+                "create": 362,
+                "update_consequent": 25742,
+                "class_change": 365,
+                "adapt": 2638,
+                "evict": 352,
+                "resident_evictions": 352
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7204133144945694,
+              "early_f1": 0.7881278981076795,
+              "late_f1": 0.7275382982820573,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2703,
+                "update_consequent": 27882,
+                "create": 297,
+                "evict": 297,
+                "resident_evictions": 297,
+                "class_change": 362
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7536666392962932,
+              "early_f1": 0.6965274997740099,
+              "late_f1": 0.6882523077988881,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2706,
+                "update_consequent": 27604,
+                "create": 294,
+                "evict": 294,
+                "resident_evictions": 294,
+                "class_change": 382
+              },
+              "cohort": {
+                "original_ids": [
+                  250,
+                  303,
+                  316,
+                  325,
+                  326,
+                  351,
+                  353,
+                  360,
+                  361,
+                  362
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7228898473244888,
+                "delay": 1250
+              }
+            }
+          ]
+        },
+        "fifo": {
+          "global_macro_f1": 0.7249545312059655,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7352128257482516,
+              "early_f1": 0.6991102548879438,
+              "late_f1": 0.8032109414716542,
+              "rules_at_end": 10,
+              "events": {
+                "create": 296,
+                "update_consequent": 25304,
+                "class_change": 557,
+                "adapt": 2704,
+                "evict": 286,
+                "resident_evictions": 286
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7157238845175995,
+              "early_f1": 0.7178457419421276,
+              "late_f1": 0.7304430389932248,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2809,
+                "update_consequent": 27604,
+                "create": 191,
+                "evict": 191,
+                "resident_evictions": 191,
+                "class_change": 554
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7235204089630081,
+              "early_f1": 0.7208333333333333,
+              "late_f1": 0.6073489663233254,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2768,
+                "update_consequent": 27400,
+                "create": 232,
+                "evict": 232,
+                "resident_evictions": 232,
+                "class_change": 607
+              },
+              "cohort": {
+                "original_ids": [
+                  287,
+                  288,
+                  289,
+                  290,
+                  291,
+                  292,
+                  293,
+                  294,
+                  295,
+                  296
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7228898473244888,
+                "delay": 2500
+              }
+            }
+          ]
+        }
+      },
+      "support_matches_points_6_7": true
+    },
+    {
+      "scenario": "ABA",
+      "seed": 2,
+      "samples": 9000,
+      "data_sha256": "5c8461309a7666100c623c468fd0669b165348f7c8d3a8a999a161b0e3540875",
+      "runs": {
+        "support": {
+          "global_macro_f1": 0.6741683986835771,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.6313331936312351,
+              "early_f1": 0.7183733243212798,
+              "late_f1": 0.5864740592820504,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1333,
+                "update_consequent": 28235,
+                "class_change": 474,
+                "adapt": 1667,
+                "evict": 1312,
+                "resident_evictions": 110,
+                "immediate_evictions": 1202,
+                "merge": 11,
+                "absorbed": 11
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7695512317616382,
+              "early_f1": 0.8091687390272024,
+              "late_f1": 0.7400022749800939,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1562,
+                "evict": 1562,
+                "immediate_evictions": 1562,
+                "update_consequent": 24031,
+                "adapt": 1438,
+                "class_change": 231
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.5944996251874063,
+              "early_f1": 0.6525096525096525,
+              "late_f1": 0.5716398528244715,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 1520,
+                "update_consequent": 29540,
+                "create": 1480,
+                "evict": 1474,
+                "immediate_evictions": 1404,
+                "class_change": 310,
+                "merge": 6,
+                "absorbed": 6,
+                "resident_evictions": 70
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13,
+                  1276
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13,
+                  1276
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13,
+                  1276
+                ],
+                "dominance_share": 0.8386666666666667,
+                "activation_share": 0.9381476480472047
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7260869565217392,
+                "delay": null
+              }
+            }
+          ]
+        },
+        "lru": {
+          "global_macro_f1": 0.7457349247750912,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7681725738926293,
+              "early_f1": 0.7577199242324126,
+              "late_f1": 0.7899924397278302,
+              "rules_at_end": 10,
+              "events": {
+                "create": 322,
+                "update_consequent": 25740,
+                "class_change": 412,
+                "adapt": 2678,
+                "evict": 312,
+                "resident_evictions": 312
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7261101318182777,
+              "early_f1": 0.7914360430604355,
+              "late_f1": 0.6798472931994732,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2730,
+                "update_consequent": 27729,
+                "create": 270,
+                "evict": 270,
+                "resident_evictions": 270,
+                "class_change": 524
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7427406076934591,
+              "early_f1": 0.7605431444910837,
+              "late_f1": 0.7423510466988728,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2690,
+                "update_consequent": 27790,
+                "create": 310,
+                "evict": 310,
+                "resident_evictions": 310,
+                "class_change": 382
+              },
+              "cohort": {
+                "original_ids": [
+                  281,
+                  290,
+                  298,
+                  300,
+                  304,
+                  310,
+                  318,
+                  320,
+                  321,
+                  322
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7260869565217392,
+                "delay": 1250
+              }
+            }
+          ]
+        },
+        "fifo": {
+          "global_macro_f1": 0.7431206089806462,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7831713382309183,
+              "early_f1": 0.761999047996192,
+              "late_f1": 0.8067632850241546,
+              "rules_at_end": 10,
+              "events": {
+                "create": 225,
+                "update_consequent": 25120,
+                "class_change": 599,
+                "adapt": 2775,
+                "evict": 215,
+                "resident_evictions": 215
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7206542513000578,
+              "early_f1": 0.7524941745580109,
+              "late_f1": 0.6650232076735761,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2784,
+                "update_consequent": 27489,
+                "create": 216,
+                "evict": 216,
+                "resident_evictions": 216,
+                "class_change": 771
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7252487700459065,
+              "early_f1": 0.752435064935065,
+              "late_f1": 0.6946801061699044,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2808,
+                "update_consequent": 27395,
+                "create": 192,
+                "evict": 192,
+                "resident_evictions": 192,
+                "class_change": 492
+              },
+              "cohort": {
+                "original_ids": [
+                  216,
+                  217,
+                  218,
+                  219,
+                  220,
+                  221,
+                  222,
+                  223,
+                  224,
+                  225
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7260869565217392,
+                "delay": 1250
+              }
+            }
+          ]
+        }
+      },
+      "support_matches_points_6_7": true
+    },
+    {
+      "scenario": "ABA",
+      "seed": 3,
+      "samples": 9000,
+      "data_sha256": "e650eb5a8c015dcb120ccf6a7e2f3fdeb3a10704d7e6a96040e460bdc87a29dd",
+      "runs": {
+        "support": {
+          "global_macro_f1": 0.6391413599578415,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.6782854814769612,
+              "early_f1": 0.6757457846952011,
+              "late_f1": 0.6980763148057625,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1296,
+                "update_consequent": 27891,
+                "adapt": 1704,
+                "class_change": 373,
+                "evict": 1277,
+                "resident_evictions": 109,
+                "immediate_evictions": 1168,
+                "merge": 9,
+                "absorbed": 9
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.5597595473833097,
+              "early_f1": 0.689487281399046,
+              "late_f1": 0.4320333207118516,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1606,
+                "evict": 1589,
+                "immediate_evictions": 1504,
+                "update_consequent": 25580,
+                "adapt": 1394,
+                "class_change": 361,
+                "merge": 17,
+                "absorbed": 17,
+                "resident_evictions": 85
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.6302987868088562,
+              "early_f1": 0.5153087855875204,
+              "late_f1": 0.6177181472894984,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1561,
+                "evict": 1549,
+                "immediate_evictions": 1437,
+                "update_consequent": 29831,
+                "adapt": 1439,
+                "merge": 12,
+                "absorbed": 12,
+                "resident_evictions": 112,
+                "class_change": 467
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  1291
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "dominance_share": 0.6756666666666666,
+                "activation_share": 0.8955702556760305
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7199971199539192,
+                "delay": null
+              }
+            }
+          ]
+        },
+        "lru": {
+          "global_macro_f1": 0.7503203099174001,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7732485786909685,
+              "early_f1": 0.6964595036505804,
+              "late_f1": 0.7879694676033349,
+              "rules_at_end": 10,
+              "events": {
+                "create": 322,
+                "update_consequent": 25645,
+                "adapt": 2678,
+                "class_change": 401,
+                "evict": 312,
+                "resident_evictions": 312
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.730255377137326,
+              "early_f1": 0.7496931722756928,
+              "late_f1": 0.7311569080636877,
+              "rules_at_end": 10,
+              "events": {
+                "create": 294,
+                "evict": 294,
+                "resident_evictions": 294,
+                "update_consequent": 27813,
+                "adapt": 2706,
+                "class_change": 428
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7471877134562841,
+              "early_f1": 0.7113752122241086,
+              "late_f1": 0.7749594123225796,
+              "rules_at_end": 10,
+              "events": {
+                "create": 334,
+                "evict": 334,
+                "resident_evictions": 334,
+                "update_consequent": 27818,
+                "adapt": 2666,
+                "class_change": 363
+              },
+              "cohort": {
+                "original_ids": [
+                  275,
+                  277,
+                  279,
+                  286,
+                  294,
+                  300,
+                  311,
+                  314,
+                  317,
+                  322
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7199971199539192,
+                "delay": 1500
+              }
+            }
+          ]
+        },
+        "fifo": {
+          "global_macro_f1": 0.7379883550380018,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7622605019419845,
+              "early_f1": 0.7261874338286298,
+              "late_f1": 0.7999967999487991,
+              "rules_at_end": 10,
+              "events": {
+                "create": 276,
+                "update_consequent": 25039,
+                "adapt": 2724,
+                "class_change": 557,
+                "evict": 266,
+                "resident_evictions": 266
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7183105164851686,
+              "early_f1": 0.7556089743589743,
+              "late_f1": 0.6819376597813172,
+              "rules_at_end": 10,
+              "events": {
+                "create": 225,
+                "evict": 225,
+                "resident_evictions": 225,
+                "update_consequent": 27764,
+                "adapt": 2775,
+                "class_change": 609
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7327541040817668,
+              "early_f1": 0.7316286709363939,
+              "late_f1": 0.721972197219722,
+              "rules_at_end": 10,
+              "events": {
+                "create": 241,
+                "evict": 241,
+                "resident_evictions": 241,
+                "update_consequent": 27334,
+                "adapt": 2759,
+                "class_change": 688
+              },
+              "cohort": {
+                "original_ids": [
+                  267,
+                  268,
+                  269,
+                  270,
+                  271,
+                  272,
+                  273,
+                  274,
+                  275,
+                  276
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7199971199539192,
+                "delay": 500
+              }
+            }
+          ]
+        }
+      },
+      "support_matches_points_6_7": true
+    },
+    {
+      "scenario": "ABA",
+      "seed": 4,
+      "samples": 9000,
+      "data_sha256": "351bf3450a054bbb0ed6d3096ea015d7e7186349ab964e13d422a8a5ef3f1536",
+      "runs": {
+        "support": {
+          "global_macro_f1": 0.6844279202851415,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.668963245771304,
+              "early_f1": 0.748623462078341,
+              "late_f1": 0.5814904040210912,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1048,
+                "update_consequent": 27993,
+                "adapt": 1952,
+                "class_change": 416,
+                "evict": 1025,
+                "resident_evictions": 147,
+                "immediate_evictions": 878,
+                "merge": 13,
+                "absorbed": 13
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.6405018197813845,
+              "early_f1": 0.6095076400679118,
+              "late_f1": 0.6727420203261336,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1646,
+                "evict": 1631,
+                "resident_evictions": 85,
+                "update_consequent": 26981,
+                "adapt": 1354,
+                "class_change": 213,
+                "immediate_evictions": 1546,
+                "merge": 15,
+                "absorbed": 15
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7270525743200995,
+              "early_f1": 0.7600564573041637,
+              "late_f1": 0.7538335915078593,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1549,
+                "evict": 1549,
+                "immediate_evictions": 1549,
+                "update_consequent": 29205,
+                "adapt": 1451,
+                "class_change": 582
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10,
+                  1048
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "dominance_share": 0.9576666666666667,
+                "activation_share": 0.9314388622894895
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.6762617370892019,
+                "delay": 500
+              }
+            }
+          ]
+        },
+        "lru": {
+          "global_macro_f1": 0.7415547387409027,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7749867742226182,
+              "early_f1": 0.7433058991513051,
+              "late_f1": 0.7514019300991132,
+              "rules_at_end": 10,
+              "events": {
+                "create": 322,
+                "update_consequent": 25795,
+                "adapt": 2678,
+                "class_change": 413,
+                "evict": 312,
+                "resident_evictions": 312
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7102892651115487,
+              "early_f1": 0.7813624529126935,
+              "late_f1": 0.6921269000599648,
+              "rules_at_end": 10,
+              "events": {
+                "create": 337,
+                "evict": 337,
+                "resident_evictions": 337,
+                "update_consequent": 27838,
+                "adapt": 2663,
+                "class_change": 369
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7393072640597393,
+              "early_f1": 0.7256828894201697,
+              "late_f1": 0.7998847336065573,
+              "rules_at_end": 10,
+              "events": {
+                "create": 301,
+                "evict": 301,
+                "resident_evictions": 301,
+                "update_consequent": 27851,
+                "adapt": 2699,
+                "class_change": 437
+              },
+              "cohort": {
+                "original_ids": [
+                  224,
+                  263,
+                  294,
+                  306,
+                  307,
+                  314,
+                  317,
+                  318,
+                  321,
+                  322
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.6762617370892019,
+                "delay": 500
+              }
+            }
+          ]
+        },
+        "fifo": {
+          "global_macro_f1": 0.7116455598336328,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7233405466510467,
+              "early_f1": 0.6951757552421749,
+              "late_f1": 0.6651508887970236,
+              "rules_at_end": 10,
+              "events": {
+                "create": 216,
+                "update_consequent": 25325,
+                "adapt": 2784,
+                "class_change": 478,
+                "evict": 206,
+                "resident_evictions": 206
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.6780433586089336,
+              "early_f1": 0.77912956786396,
+              "late_f1": 0.646165723108595,
+              "rules_at_end": 10,
+              "events": {
+                "create": 227,
+                "evict": 227,
+                "resident_evictions": 227,
+                "update_consequent": 27701,
+                "adapt": 2773,
+                "class_change": 603
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7325982118088897,
+              "early_f1": 0.6955128205128205,
+              "late_f1": 0.680351095445435,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2769,
+                "update_consequent": 27481,
+                "class_change": 591,
+                "create": 231,
+                "evict": 231,
+                "resident_evictions": 231
+              },
+              "cohort": {
+                "original_ids": [
+                  207,
+                  208,
+                  209,
+                  210,
+                  211,
+                  212,
+                  213,
+                  214,
+                  215,
+                  216
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.6762617370892019,
+                "delay": 500
+              }
+            }
+          ]
+        }
+      },
+      "support_matches_points_6_7": true
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 0,
+      "samples": 15000,
+      "data_sha256": "9793572f9316067afd7f97f8dcfd9812225ce8f05b11df8f042fcfb3826a74a0",
+      "runs": {
+        "support": {
+          "global_macro_f1": 0.6765417818049397,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.6212812304766328,
+              "early_f1": 0.3877625456572825,
+              "late_f1": 0.5928470072239422,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1390,
+                "update_consequent": 28579,
+                "adapt": 1610,
+                "class_change": 453,
+                "evict": 1370,
+                "resident_evictions": 164,
+                "immediate_evictions": 1206,
+                "merge": 10,
+                "absorbed": 10
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.734049077129761,
+              "early_f1": 0.7234646275188765,
+              "late_f1": 0.7705853929892521,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1878,
+                "evict": 1878,
+                "immediate_evictions": 1878,
+                "update_consequent": 26018,
+                "adapt": 1122,
+                "class_change": 415
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.6189838571624912,
+              "early_f1": 0.5755517826825127,
+              "late_f1": 0.709943148857176,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 1374,
+                "update_consequent": 29794,
+                "class_change": 567,
+                "create": 1626,
+                "evict": 1617,
+                "immediate_evictions": 1562,
+                "merge": 9,
+                "absorbed": 9,
+                "resident_evictions": 55
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15,
+                  1326
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15,
+                  1326
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15
+                ],
+                "dominant_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15,
+                  1326
+                ],
+                "dominance_share": 0.7353333333333334,
+                "activation_share": 0.9047057233758113
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.6777777777777778,
+                "delay": 2750
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.758025514902235,
+              "early_f1": 0.7658417089952808,
+              "late_f1": 0.703220062323787,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1336,
+                "evict": 1336,
+                "immediate_evictions": 1336,
+                "update_consequent": 28078,
+                "adapt": 1664,
+                "class_change": 332
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15,
+                  1326
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15
+                ],
+                "dominant_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  15
+                ],
+                "dominance_share": 0.9249999999999999,
+                "activation_share": 0.9392143422429517
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.7088298946760929,
+                "delay": 500
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.6236018532033712,
+              "early_f1": 0.6267707538396741,
+              "late_f1": 0.5591055407163893,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 1271,
+                "update_consequent": 29853,
+                "create": 1729,
+                "evict": 1720,
+                "immediate_evictions": 1665,
+                "class_change": 522,
+                "merge": 9,
+                "absorbed": 9,
+                "resident_evictions": 55
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15,
+                  1326
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15
+                ],
+                "dominant_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  10,
+                  13,
+                  14,
+                  15
+                ],
+                "dominance_share": 0.7586666666666667,
+                "activation_share": 0.8988001953470082
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.6961686929542914,
+                "delay": null
+              }
+            }
+          ]
+        },
+        "lru": {
+          "global_macro_f1": 0.7404474701615598,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7522240641456215,
+              "early_f1": 0.6866894906110592,
+              "late_f1": 0.7530864197530864,
+              "rules_at_end": 10,
+              "events": {
+                "create": 381,
+                "update_consequent": 25703,
+                "adapt": 2619,
+                "class_change": 448,
+                "evict": 371,
+                "resident_evictions": 371
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7301231701799146,
+              "early_f1": 0.713586418788731,
+              "late_f1": 0.7875887718623255,
+              "rules_at_end": 10,
+              "events": {
+                "create": 322,
+                "evict": 322,
+                "resident_evictions": 322,
+                "update_consequent": 27888,
+                "adapt": 2678,
+                "class_change": 558
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7493937564674598,
+              "early_f1": 0.6936051320069079,
+              "late_f1": 0.7735207699492126,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2755,
+                "update_consequent": 27777,
+                "create": 245,
+                "evict": 245,
+                "resident_evictions": 245,
+                "class_change": 373
+              },
+              "cohort": {
+                "original_ids": [
+                  241,
+                  250,
+                  287,
+                  354,
+                  359,
+                  366,
+                  368,
+                  375,
+                  378,
+                  381
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.6777777777777778,
+                "delay": 500
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.73231474407945,
+              "early_f1": 0.7679071628651462,
+              "late_f1": 0.6954030558482613,
+              "rules_at_end": 10,
+              "events": {
+                "create": 330,
+                "evict": 330,
+                "resident_evictions": 330,
+                "update_consequent": 28229,
+                "adapt": 2670,
+                "class_change": 503
+              },
+              "cohort": {
+                "original_ids": [
+                  618,
+                  633,
+                  645,
+                  652,
+                  672,
+                  683,
+                  685,
+                  691,
+                  702,
+                  703
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.7088298946760929,
+                "delay": 500
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.7366263312915847,
+              "early_f1": 0.7073382834972239,
+              "late_f1": 0.7571676029204644,
+              "rules_at_end": 10,
+              "events": {
+                "create": 268,
+                "evict": 268,
+                "resident_evictions": 268,
+                "update_consequent": 27784,
+                "adapt": 2732,
+                "class_change": 463
+              },
+              "cohort": {
+                "original_ids": [
+                  241,
+                  250,
+                  287,
+                  354,
+                  359,
+                  366,
+                  368,
+                  375,
+                  378,
+                  381
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.6961686929542914,
+                "delay": 750
+              }
+            }
+          ]
+        },
+        "fifo": {
+          "global_macro_f1": 0.7384468239980062,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7487151826197671,
+              "early_f1": 0.6995192307692308,
+              "late_f1": 0.6972505406240346,
+              "rules_at_end": 10,
+              "events": {
+                "create": 284,
+                "update_consequent": 25154,
+                "adapt": 2716,
+                "class_change": 492,
+                "evict": 274,
+                "resident_evictions": 274
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7492931088054572,
+              "early_f1": 0.783875512295082,
+              "late_f1": 0.7636937470962367,
+              "rules_at_end": 10,
+              "events": {
+                "create": 212,
+                "evict": 212,
+                "resident_evictions": 212,
+                "update_consequent": 27382,
+                "adapt": 2788,
+                "class_change": 638
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7389333303917371,
+              "early_f1": 0.7538200339558574,
+              "late_f1": 0.7481372229005727,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2829,
+                "update_consequent": 27205,
+                "create": 171,
+                "evict": 171,
+                "resident_evictions": 171,
+                "class_change": 548
+              },
+              "cohort": {
+                "original_ids": [
+                  275,
+                  276,
+                  277,
+                  278,
+                  279,
+                  280,
+                  281,
+                  282,
+                  283,
+                  284
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.6777777777777778,
+                "delay": 500
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.7196501883277362,
+              "early_f1": 0.6983500354286871,
+              "late_f1": 0.7204820861901708,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2775,
+                "update_consequent": 27804,
+                "create": 225,
+                "evict": 225,
+                "resident_evictions": 225,
+                "class_change": 703
+              },
+              "cohort": {
+                "original_ids": [
+                  487,
+                  488,
+                  489,
+                  490,
+                  491,
+                  492,
+                  493,
+                  494,
+                  495,
+                  496
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.7088298946760929,
+                "delay": 2250
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.7345400209336702,
+              "early_f1": 0.7419024431880535,
+              "late_f1": 0.7382670003762412,
+              "rules_at_end": 10,
+              "events": {
+                "create": 188,
+                "evict": 188,
+                "resident_evictions": 188,
+                "update_consequent": 27290,
+                "adapt": 2812,
+                "class_change": 642
+              },
+              "cohort": {
+                "original_ids": [
+                  275,
+                  276,
+                  277,
+                  278,
+                  279,
+                  280,
+                  281,
+                  282,
+                  283,
+                  284
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.6961686929542914,
+                "delay": 750
+              }
+            }
+          ]
+        }
+      },
+      "support_matches_points_6_7": true
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 1,
+      "samples": 15000,
+      "data_sha256": "c45c4d62e53610736d92d1badf7cc9f240200212fd8b04432430d3d097e4d367",
+      "runs": {
+        "support": {
+          "global_macro_f1": 0.6751960965788674,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.6668095607107329,
+              "early_f1": 0.6113782051282051,
+              "late_f1": 0.5766488413547237,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1169,
+                "update_consequent": 27997,
+                "class_change": 266,
+                "adapt": 1831,
+                "evict": 1148,
+                "resident_evictions": 118,
+                "immediate_evictions": 1030,
+                "merge": 11,
+                "absorbed": 11
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.657354211257557,
+              "early_f1": 0.7551184263348053,
+              "late_f1": 0.7270172621437174,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 1448,
+                "update_consequent": 26123,
+                "create": 1552,
+                "evict": 1529,
+                "immediate_evictions": 1463,
+                "class_change": 291,
+                "merge": 23,
+                "absorbed": 23,
+                "resident_evictions": 66
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7501552877545725,
+              "early_f1": 0.7660508112346194,
+              "late_f1": 0.5824979360773677,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 1793,
+                "update_consequent": 28972,
+                "create": 1207,
+                "evict": 1207,
+                "immediate_evictions": 1207,
+                "class_change": 390
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10,
+                  1143
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10
+                ],
+                "dominance_share": 0.974,
+                "activation_share": 0.9329811009782809
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7228898473244888,
+                "delay": 500
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.6660523257460013,
+              "early_f1": 0.7331691297208538,
+              "late_f1": 0.6398116969057313,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1625,
+                "evict": 1607,
+                "immediate_evictions": 1545,
+                "update_consequent": 28904,
+                "adapt": 1375,
+                "class_change": 358,
+                "merge": 18,
+                "absorbed": 18,
+                "resident_evictions": 62
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10,
+                  2637
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10,
+                  2637
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  4,
+                  9,
+                  10,
+                  2637
+                ],
+                "dominance_share": 0.7686666666666666,
+                "activation_share": 0.8997373507198748
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.6573987350939023,
+                "delay": 500
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.614994823819298,
+              "early_f1": 0.6049131429469756,
+              "late_f1": 0.560062189267226,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1586,
+                "evict": 1577,
+                "immediate_evictions": 1477,
+                "update_consequent": 29679,
+                "adapt": 1414,
+                "class_change": 338,
+                "merge": 9,
+                "absorbed": 9,
+                "resident_evictions": 100
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10,
+                  1143
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10
+                ],
+                "dominance_share": 0.749,
+                "activation_share": 0.9022914425406925
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.6194270770189994,
+                "delay": null
+              }
+            }
+          ]
+        },
+        "lru": {
+          "global_macro_f1": 0.7493331276488316,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7592486956521739,
+              "early_f1": 0.6673051718923279,
+              "late_f1": 0.7865353037766831,
+              "rules_at_end": 10,
+              "events": {
+                "create": 362,
+                "update_consequent": 25742,
+                "class_change": 365,
+                "adapt": 2638,
+                "evict": 352,
+                "resident_evictions": 352
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7204133144945694,
+              "early_f1": 0.7881278981076795,
+              "late_f1": 0.7275382982820573,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2703,
+                "update_consequent": 27882,
+                "create": 297,
+                "evict": 297,
+                "resident_evictions": 297,
+                "class_change": 362
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7536666392962932,
+              "early_f1": 0.6965274997740099,
+              "late_f1": 0.6882523077988881,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2706,
+                "update_consequent": 27604,
+                "create": 294,
+                "evict": 294,
+                "resident_evictions": 294,
+                "class_change": 382
+              },
+              "cohort": {
+                "original_ids": [
+                  250,
+                  303,
+                  316,
+                  325,
+                  326,
+                  351,
+                  353,
+                  360,
+                  361,
+                  362
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7228898473244888,
+                "delay": 1250
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.7246312970866036,
+              "early_f1": 0.765661615372598,
+              "late_f1": 0.6924364473271263,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2705,
+                "update_consequent": 28256,
+                "class_change": 470,
+                "create": 295,
+                "evict": 295,
+                "resident_evictions": 295
+              },
+              "cohort": {
+                "original_ids": [
+                  605,
+                  616,
+                  622,
+                  625,
+                  630,
+                  651,
+                  652,
+                  655,
+                  658,
+                  659
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.6573987350939023,
+                "delay": 500
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.7868738056122342,
+              "early_f1": 0.7732371698393395,
+              "late_f1": 0.8199971199539193,
+              "rules_at_end": 10,
+              "events": {
+                "create": 82,
+                "evict": 82,
+                "resident_evictions": 82,
+                "update_consequent": 27272,
+                "adapt": 2918,
+                "class_change": 210
+              },
+              "cohort": {
+                "original_ids": [
+                  250,
+                  303,
+                  316,
+                  325,
+                  326,
+                  351,
+                  353,
+                  360,
+                  361,
+                  362
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.6194270770189994,
+                "delay": 500
+              }
+            }
+          ]
+        },
+        "fifo": {
+          "global_macro_f1": 0.7249978012497011,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7352128257482516,
+              "early_f1": 0.6991102548879438,
+              "late_f1": 0.8032109414716542,
+              "rules_at_end": 10,
+              "events": {
+                "create": 296,
+                "update_consequent": 25304,
+                "class_change": 557,
+                "adapt": 2704,
+                "evict": 286,
+                "resident_evictions": 286
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7157238845175995,
+              "early_f1": 0.7178457419421276,
+              "late_f1": 0.7304430389932248,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2809,
+                "update_consequent": 27604,
+                "create": 191,
+                "evict": 191,
+                "resident_evictions": 191,
+                "class_change": 554
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7235204089630081,
+              "early_f1": 0.7208333333333333,
+              "late_f1": 0.6073489663233254,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2768,
+                "update_consequent": 27400,
+                "create": 232,
+                "evict": 232,
+                "resident_evictions": 232,
+                "class_change": 607
+              },
+              "cohort": {
+                "original_ids": [
+                  287,
+                  288,
+                  289,
+                  290,
+                  291,
+                  292,
+                  293,
+                  294,
+                  295,
+                  296
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7228898473244888,
+                "delay": 2500
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.7186109764444191,
+              "early_f1": 0.733102155651612,
+              "late_f1": 0.7439631306908194,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2771,
+                "update_consequent": 27831,
+                "class_change": 566,
+                "create": 229,
+                "evict": 229,
+                "resident_evictions": 229
+              },
+              "cohort": {
+                "original_ids": [
+                  478,
+                  479,
+                  480,
+                  481,
+                  482,
+                  483,
+                  484,
+                  485,
+                  486,
+                  487
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.6573987350939023,
+                "delay": 500
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.7296484126062037,
+              "early_f1": 0.6824694453663074,
+              "late_f1": 0.7856819358178053,
+              "rules_at_end": 10,
+              "events": {
+                "create": 217,
+                "evict": 217,
+                "resident_evictions": 217,
+                "update_consequent": 27596,
+                "adapt": 2783,
+                "class_change": 530
+              },
+              "cohort": {
+                "original_ids": [
+                  287,
+                  288,
+                  289,
+                  290,
+                  291,
+                  292,
+                  293,
+                  294,
+                  295,
+                  296
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.6194270770189994,
+                "delay": 500
+              }
+            }
+          ]
+        }
+      },
+      "support_matches_points_6_7": true
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 2,
+      "samples": 15000,
+      "data_sha256": "2ba4f4c501b877887a90f38fc088f0392adc725449f4297e3255fbdc30510c9f",
+      "runs": {
+        "support": {
+          "global_macro_f1": 0.6811289468661702,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.6313331936312351,
+              "early_f1": 0.7183733243212798,
+              "late_f1": 0.5864740592820504,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1333,
+                "update_consequent": 28235,
+                "class_change": 474,
+                "adapt": 1667,
+                "evict": 1312,
+                "resident_evictions": 110,
+                "immediate_evictions": 1202,
+                "merge": 11,
+                "absorbed": 11
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7695512317616382,
+              "early_f1": 0.8091687390272024,
+              "late_f1": 0.7400022749800939,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1562,
+                "evict": 1562,
+                "immediate_evictions": 1562,
+                "update_consequent": 24031,
+                "adapt": 1438,
+                "class_change": 231
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.5944996251874063,
+              "early_f1": 0.6525096525096525,
+              "late_f1": 0.5716398528244715,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 1520,
+                "update_consequent": 29540,
+                "create": 1480,
+                "evict": 1474,
+                "immediate_evictions": 1404,
+                "class_change": 310,
+                "merge": 6,
+                "absorbed": 6,
+                "resident_evictions": 70
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13,
+                  1276
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13,
+                  1276
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13,
+                  1276
+                ],
+                "dominance_share": 0.8386666666666667,
+                "activation_share": 0.9381476480472047
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7260869565217392,
+                "delay": null
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.7251361937778578,
+              "early_f1": 0.6864607254217643,
+              "late_f1": 0.6707158001181175,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 1347,
+                "update_consequent": 27872,
+                "create": 1653,
+                "evict": 1653,
+                "immediate_evictions": 1653,
+                "class_change": 341
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13,
+                  1276
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13
+                ],
+                "dominant_ids": [
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  13
+                ],
+                "dominance_share": 0.9616666666666667,
+                "activation_share": 0.9297316407891718
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.6660020474820845,
+                "delay": 750
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.6576659551842932,
+              "early_f1": 0.633998535994144,
+              "late_f1": 0.5459824728117411,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 1347,
+                "update_consequent": 29675,
+                "class_change": 433,
+                "create": 1653,
+                "evict": 1647,
+                "immediate_evictions": 1620,
+                "merge": 6,
+                "absorbed": 6,
+                "resident_evictions": 27
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13,
+                  1276
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  12,
+                  13
+                ],
+                "dominance_share": 0.7563333333333333,
+                "activation_share": 0.9062792185808116
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.6681159420289855,
+                "delay": 1000
+              }
+            }
+          ]
+        },
+        "lru": {
+          "global_macro_f1": 0.7389129200277866,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7681725738926293,
+              "early_f1": 0.7577199242324126,
+              "late_f1": 0.7899924397278302,
+              "rules_at_end": 10,
+              "events": {
+                "create": 322,
+                "update_consequent": 25740,
+                "class_change": 412,
+                "adapt": 2678,
+                "evict": 312,
+                "resident_evictions": 312
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7261101318182777,
+              "early_f1": 0.7914360430604355,
+              "late_f1": 0.6798472931994732,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2730,
+                "update_consequent": 27729,
+                "create": 270,
+                "evict": 270,
+                "resident_evictions": 270,
+                "class_change": 524
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7427406076934591,
+              "early_f1": 0.7605431444910837,
+              "late_f1": 0.7423510466988728,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2690,
+                "update_consequent": 27790,
+                "create": 310,
+                "evict": 310,
+                "resident_evictions": 310,
+                "class_change": 382
+              },
+              "cohort": {
+                "original_ids": [
+                  281,
+                  290,
+                  298,
+                  300,
+                  304,
+                  310,
+                  318,
+                  320,
+                  321,
+                  322
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7260869565217392,
+                "delay": 1250
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.7425099983056358,
+              "early_f1": 0.7608280574816602,
+              "late_f1": 0.6901528013582343,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2625,
+                "update_consequent": 28225,
+                "create": 375,
+                "evict": 375,
+                "resident_evictions": 375,
+                "class_change": 458
+              },
+              "cohort": {
+                "original_ids": [
+                  552,
+                  568,
+                  570,
+                  571,
+                  574,
+                  585,
+                  586,
+                  587,
+                  588,
+                  592
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.6660020474820845,
+                "delay": 500
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.71365587799738,
+              "early_f1": 0.7098038273873137,
+              "late_f1": 0.7304097771387491,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2733,
+                "update_consequent": 27812,
+                "create": 267,
+                "evict": 267,
+                "resident_evictions": 267,
+                "class_change": 389
+              },
+              "cohort": {
+                "original_ids": [
+                  281,
+                  290,
+                  298,
+                  300,
+                  304,
+                  310,
+                  318,
+                  320,
+                  321,
+                  322
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.6681159420289855,
+                "delay": 500
+              }
+            }
+          ]
+        },
+        "fifo": {
+          "global_macro_f1": 0.734442304641525,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7831713382309183,
+              "early_f1": 0.761999047996192,
+              "late_f1": 0.8067632850241546,
+              "rules_at_end": 10,
+              "events": {
+                "create": 225,
+                "update_consequent": 25120,
+                "class_change": 599,
+                "adapt": 2775,
+                "evict": 215,
+                "resident_evictions": 215
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7206542513000578,
+              "early_f1": 0.7524941745580109,
+              "late_f1": 0.6650232076735761,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2784,
+                "update_consequent": 27489,
+                "create": 216,
+                "evict": 216,
+                "resident_evictions": 216,
+                "class_change": 771
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7252487700459065,
+              "early_f1": 0.752435064935065,
+              "late_f1": 0.6946801061699044,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2808,
+                "update_consequent": 27395,
+                "create": 192,
+                "evict": 192,
+                "resident_evictions": 192,
+                "class_change": 492
+              },
+              "cohort": {
+                "original_ids": [
+                  216,
+                  217,
+                  218,
+                  219,
+                  220,
+                  221,
+                  222,
+                  223,
+                  224,
+                  225
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7260869565217392,
+                "delay": 1250
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.7198624220648243,
+              "early_f1": 0.7207427433585339,
+              "late_f1": 0.7203243408976967,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2772,
+                "update_consequent": 27890,
+                "create": 228,
+                "evict": 228,
+                "resident_evictions": 228,
+                "class_change": 656
+              },
+              "cohort": {
+                "original_ids": [
+                  432,
+                  433,
+                  434,
+                  435,
+                  436,
+                  437,
+                  438,
+                  439,
+                  440,
+                  441
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.6660020474820845,
+                "delay": 750
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.7227802491281494,
+              "early_f1": 0.7117740308401788,
+              "late_f1": 0.7289581149940371,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2735,
+                "update_consequent": 27398,
+                "class_change": 706,
+                "create": 265,
+                "evict": 265,
+                "resident_evictions": 265
+              },
+              "cohort": {
+                "original_ids": [
+                  216,
+                  217,
+                  218,
+                  219,
+                  220,
+                  221,
+                  222,
+                  223,
+                  224,
+                  225
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.6681159420289855,
+                "delay": 500
+              }
+            }
+          ]
+        }
+      },
+      "support_matches_points_6_7": true
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 3,
+      "samples": 15000,
+      "data_sha256": "daaded6322663595098c263d11dd4ff5f0d91945b97a305bbdd48a3ca9f6f95e",
+      "runs": {
+        "support": {
+          "global_macro_f1": 0.6300623901878972,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.6782854814769612,
+              "early_f1": 0.6757457846952011,
+              "late_f1": 0.6980763148057625,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1296,
+                "update_consequent": 27891,
+                "adapt": 1704,
+                "class_change": 373,
+                "evict": 1277,
+                "resident_evictions": 109,
+                "immediate_evictions": 1168,
+                "merge": 9,
+                "absorbed": 9
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.5597595473833097,
+              "early_f1": 0.689487281399046,
+              "late_f1": 0.4320333207118516,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1606,
+                "evict": 1589,
+                "immediate_evictions": 1504,
+                "update_consequent": 25580,
+                "adapt": 1394,
+                "class_change": 361,
+                "merge": 17,
+                "absorbed": 17,
+                "resident_evictions": 85
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.6302987868088562,
+              "early_f1": 0.5153087855875204,
+              "late_f1": 0.6177181472894984,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1561,
+                "evict": 1549,
+                "immediate_evictions": 1437,
+                "update_consequent": 29831,
+                "adapt": 1439,
+                "merge": 12,
+                "absorbed": 12,
+                "resident_evictions": 112,
+                "class_change": 467
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  1291
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "dominance_share": 0.6756666666666666,
+                "activation_share": 0.8955702556760305
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7199971199539192,
+                "delay": null
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.6063390784549885,
+              "early_f1": 0.5811763917508502,
+              "late_f1": 0.6010230179028133,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1665,
+                "evict": 1645,
+                "immediate_evictions": 1557,
+                "update_consequent": 28741,
+                "adapt": 1335,
+                "merge": 20,
+                "absorbed": 20,
+                "resident_evictions": 88,
+                "class_change": 391
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  2894
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "dominance_share": 0.6950000000000001,
+                "activation_share": 0.8840395062203035
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.658041217257319,
+                "delay": null
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.6065856496816926,
+              "early_f1": 0.573998295993184,
+              "late_f1": 0.46321307560578373,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 1571,
+                "update_consequent": 29797,
+                "class_change": 440,
+                "create": 1429,
+                "evict": 1416,
+                "immediate_evictions": 1285,
+                "merge": 13,
+                "absorbed": 13,
+                "resident_evictions": 131
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  1291
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "dominance_share": 0.7326666666666667,
+                "activation_share": 0.8995135289898926
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.6974634710903217,
+                "delay": 1000
+              }
+            }
+          ]
+        },
+        "lru": {
+          "global_macro_f1": 0.7441445129448463,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7732485786909685,
+              "early_f1": 0.6964595036505804,
+              "late_f1": 0.7879694676033349,
+              "rules_at_end": 10,
+              "events": {
+                "create": 322,
+                "update_consequent": 25645,
+                "adapt": 2678,
+                "class_change": 401,
+                "evict": 312,
+                "resident_evictions": 312
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.730255377137326,
+              "early_f1": 0.7496931722756928,
+              "late_f1": 0.7311569080636877,
+              "rules_at_end": 10,
+              "events": {
+                "create": 294,
+                "evict": 294,
+                "resident_evictions": 294,
+                "update_consequent": 27813,
+                "adapt": 2706,
+                "class_change": 428
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7471877134562841,
+              "early_f1": 0.7113752122241086,
+              "late_f1": 0.7749594123225796,
+              "rules_at_end": 10,
+              "events": {
+                "create": 334,
+                "evict": 334,
+                "resident_evictions": 334,
+                "update_consequent": 27818,
+                "adapt": 2666,
+                "class_change": 363
+              },
+              "cohort": {
+                "original_ids": [
+                  275,
+                  277,
+                  279,
+                  286,
+                  294,
+                  300,
+                  311,
+                  314,
+                  317,
+                  322
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7199971199539192,
+                "delay": 1500
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.7205464435068398,
+              "early_f1": 0.7375648458956363,
+              "late_f1": 0.7321993081479871,
+              "rules_at_end": 10,
+              "events": {
+                "create": 283,
+                "evict": 283,
+                "resident_evictions": 283,
+                "update_consequent": 27959,
+                "adapt": 2717,
+                "class_change": 455
+              },
+              "cohort": {
+                "original_ids": [
+                  541,
+                  568,
+                  588,
+                  598,
+                  605,
+                  609,
+                  610,
+                  614,
+                  615,
+                  616
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.658041217257319,
+                "delay": 500
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.7470954906925802,
+              "early_f1": 0.681215576423938,
+              "late_f1": 0.6823822203658261,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2737,
+                "update_consequent": 27854,
+                "create": 263,
+                "evict": 263,
+                "resident_evictions": 263,
+                "class_change": 368
+              },
+              "cohort": {
+                "original_ids": [
+                  275,
+                  277,
+                  279,
+                  286,
+                  294,
+                  300,
+                  311,
+                  314,
+                  317,
+                  322
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.6974634710903217,
+                "delay": 750
+              }
+            }
+          ]
+        },
+        "fifo": {
+          "global_macro_f1": 0.7318861441030784,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7622605019419845,
+              "early_f1": 0.7261874338286298,
+              "late_f1": 0.7999967999487991,
+              "rules_at_end": 10,
+              "events": {
+                "create": 276,
+                "update_consequent": 25039,
+                "adapt": 2724,
+                "class_change": 557,
+                "evict": 266,
+                "resident_evictions": 266
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7183105164851686,
+              "early_f1": 0.7556089743589743,
+              "late_f1": 0.6819376597813172,
+              "rules_at_end": 10,
+              "events": {
+                "create": 225,
+                "evict": 225,
+                "resident_evictions": 225,
+                "update_consequent": 27764,
+                "adapt": 2775,
+                "class_change": 609
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7327541040817668,
+              "early_f1": 0.7316286709363939,
+              "late_f1": 0.721972197219722,
+              "rules_at_end": 10,
+              "events": {
+                "create": 241,
+                "evict": 241,
+                "resident_evictions": 241,
+                "update_consequent": 27334,
+                "adapt": 2759,
+                "class_change": 688
+              },
+              "cohort": {
+                "original_ids": [
+                  267,
+                  268,
+                  269,
+                  270,
+                  271,
+                  272,
+                  273,
+                  274,
+                  275,
+                  276
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.7199971199539192,
+                "delay": 500
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.7149404447130518,
+              "early_f1": 0.7228863510402888,
+              "late_f1": 0.718984734922608,
+              "rules_at_end": 10,
+              "events": {
+                "create": 195,
+                "evict": 195,
+                "resident_evictions": 195,
+                "update_consequent": 27967,
+                "adapt": 2805,
+                "class_change": 668
+              },
+              "cohort": {
+                "original_ids": [
+                  492,
+                  493,
+                  494,
+                  495,
+                  496,
+                  497,
+                  498,
+                  499,
+                  500,
+                  501
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.658041217257319,
+                "delay": 500
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.7286661842954387,
+              "early_f1": 0.6973596129409831,
+              "late_f1": 0.6882519091955226,
+              "rules_at_end": 10,
+              "events": {
+                "create": 204,
+                "evict": 204,
+                "resident_evictions": 204,
+                "update_consequent": 27534,
+                "adapt": 2796,
+                "class_change": 630
+              },
+              "cohort": {
+                "original_ids": [
+                  267,
+                  268,
+                  269,
+                  270,
+                  271,
+                  272,
+                  273,
+                  274,
+                  275,
+                  276
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.6974634710903217,
+                "delay": 750
+              }
+            }
+          ]
+        }
+      },
+      "support_matches_points_6_7": true
+    },
+    {
+      "scenario": "ABABA",
+      "seed": 4,
+      "samples": 15000,
+      "data_sha256": "a830e83495aa755d321622a36b47c6e9764136be9cbd52d184f5bb6384711d2a",
+      "runs": {
+        "support": {
+          "global_macro_f1": 0.6711396769895217,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.668963245771304,
+              "early_f1": 0.748623462078341,
+              "late_f1": 0.5814904040210912,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1048,
+                "update_consequent": 27993,
+                "adapt": 1952,
+                "class_change": 416,
+                "evict": 1025,
+                "resident_evictions": 147,
+                "immediate_evictions": 878,
+                "merge": 13,
+                "absorbed": 13
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.6405018197813845,
+              "early_f1": 0.6095076400679118,
+              "late_f1": 0.6727420203261336,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1646,
+                "evict": 1631,
+                "resident_evictions": 85,
+                "update_consequent": 26981,
+                "adapt": 1354,
+                "class_change": 213,
+                "immediate_evictions": 1546,
+                "merge": 15,
+                "absorbed": 15
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7270525743200995,
+              "early_f1": 0.7600564573041637,
+              "late_f1": 0.7538335915078593,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1549,
+                "evict": 1549,
+                "immediate_evictions": 1549,
+                "update_consequent": 29205,
+                "adapt": 1451,
+                "class_change": 582
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10,
+                  1048
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "dominance_share": 0.9576666666666667,
+                "activation_share": 0.9314388622894895
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.6762617370892019,
+                "delay": 500
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.6459798390331293,
+              "early_f1": 0.7233660648294795,
+              "late_f1": 0.6687409310208876,
+              "rules_at_end": 10,
+              "events": {
+                "create": 1643,
+                "evict": 1627,
+                "immediate_evictions": 1508,
+                "update_consequent": 29303,
+                "adapt": 1357,
+                "class_change": 324,
+                "merge": 16,
+                "absorbed": 16,
+                "resident_evictions": 119
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10,
+                  2680
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10,
+                  2680
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "dominant_ids": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10,
+                  2680
+                ],
+                "dominance_share": 0.73,
+                "activation_share": 0.8994858421647688
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.6229142100539683,
+                "delay": 500
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.5933983895909988,
+              "early_f1": 0.563532568784034,
+              "late_f1": 0.5989351949791974,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 1165,
+                "update_consequent": 29832,
+                "create": 1835,
+                "evict": 1835,
+                "immediate_evictions": 1835,
+                "class_change": 468
+              },
+              "cohort": {
+                "original_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10,
+                  1048
+                ],
+                "survived_at_start_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "survived_at_end_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "dominant_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "dominance_share": 0.957,
+                "activation_share": 0.9111928418982597
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.7198962602459016,
+                "delay": null
+              }
+            }
+          ]
+        },
+        "lru": {
+          "global_macro_f1": 0.7410662063399224,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7749867742226182,
+              "early_f1": 0.7433058991513051,
+              "late_f1": 0.7514019300991132,
+              "rules_at_end": 10,
+              "events": {
+                "create": 322,
+                "update_consequent": 25795,
+                "adapt": 2678,
+                "class_change": 413,
+                "evict": 312,
+                "resident_evictions": 312
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.7102892651115487,
+              "early_f1": 0.7813624529126935,
+              "late_f1": 0.6921269000599648,
+              "rules_at_end": 10,
+              "events": {
+                "create": 337,
+                "evict": 337,
+                "resident_evictions": 337,
+                "update_consequent": 27838,
+                "adapt": 2663,
+                "class_change": 369
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7393072640597393,
+              "early_f1": 0.7256828894201697,
+              "late_f1": 0.7998847336065573,
+              "rules_at_end": 10,
+              "events": {
+                "create": 301,
+                "evict": 301,
+                "resident_evictions": 301,
+                "update_consequent": 27851,
+                "adapt": 2699,
+                "class_change": 437
+              },
+              "cohort": {
+                "original_ids": [
+                  224,
+                  263,
+                  294,
+                  306,
+                  307,
+                  314,
+                  317,
+                  318,
+                  321,
+                  322
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.6762617370892019,
+                "delay": 500
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.7344612663906143,
+              "early_f1": 0.7272757787325457,
+              "late_f1": 0.744749271430007,
+              "rules_at_end": 10,
+              "events": {
+                "create": 346,
+                "evict": 346,
+                "resident_evictions": 346,
+                "update_consequent": 28226,
+                "adapt": 2654,
+                "class_change": 443
+              },
+              "cohort": {
+                "original_ids": [
+                  597,
+                  613,
+                  623,
+                  640,
+                  642,
+                  650,
+                  653,
+                  655,
+                  656,
+                  659
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.6229142100539683,
+                "delay": 750
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.7398325197186677,
+              "early_f1": 0.7254255903349808,
+              "late_f1": 0.721972197219722,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2683,
+                "update_consequent": 27920,
+                "create": 317,
+                "evict": 317,
+                "resident_evictions": 317,
+                "class_change": 339
+              },
+              "cohort": {
+                "original_ids": [
+                  224,
+                  263,
+                  294,
+                  306,
+                  307,
+                  314,
+                  317,
+                  318,
+                  321,
+                  322
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.7198962602459016,
+                "delay": 1750
+              }
+            }
+          ]
+        },
+        "fifo": {
+          "global_macro_f1": 0.722675359213445,
+          "final_rules": 10,
+          "phases": [
+            {
+              "name": "A1",
+              "concept": "A",
+              "start": 0,
+              "end": 3000,
+              "returning": false,
+              "macro_f1": 0.7233405466510467,
+              "early_f1": 0.6951757552421749,
+              "late_f1": 0.6651508887970236,
+              "rules_at_end": 10,
+              "events": {
+                "create": 216,
+                "update_consequent": 25325,
+                "adapt": 2784,
+                "class_change": 478,
+                "evict": 206,
+                "resident_evictions": 206
+              }
+            },
+            {
+              "name": "B1",
+              "concept": "B",
+              "start": 3000,
+              "end": 6000,
+              "returning": false,
+              "macro_f1": 0.6780433586089336,
+              "early_f1": 0.77912956786396,
+              "late_f1": 0.646165723108595,
+              "rules_at_end": 10,
+              "events": {
+                "create": 227,
+                "evict": 227,
+                "resident_evictions": 227,
+                "update_consequent": 27701,
+                "adapt": 2773,
+                "class_change": 603
+              }
+            },
+            {
+              "name": "A2",
+              "concept": "A",
+              "start": 6000,
+              "end": 9000,
+              "returning": true,
+              "macro_f1": 0.7325982118088897,
+              "early_f1": 0.6955128205128205,
+              "late_f1": 0.680351095445435,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2769,
+                "update_consequent": 27481,
+                "class_change": 591,
+                "create": 231,
+                "evict": 231,
+                "resident_evictions": 231
+              },
+              "cohort": {
+                "original_ids": [
+                  207,
+                  208,
+                  209,
+                  210,
+                  211,
+                  212,
+                  213,
+                  214,
+                  215,
+                  216
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A1",
+                "target": 0.6762617370892019,
+                "delay": 500
+              }
+            },
+            {
+              "name": "B2",
+              "concept": "B",
+              "start": 9000,
+              "end": 12000,
+              "returning": true,
+              "macro_f1": 0.7413533834586467,
+              "early_f1": 0.747771307271047,
+              "late_f1": 0.7527886644558336,
+              "rules_at_end": 10,
+              "events": {
+                "create": 191,
+                "evict": 191,
+                "resident_evictions": 191,
+                "update_consequent": 28009,
+                "adapt": 2809,
+                "class_change": 563
+              },
+              "cohort": {
+                "original_ids": [
+                  434,
+                  435,
+                  436,
+                  437,
+                  438,
+                  439,
+                  440,
+                  441,
+                  442,
+                  443
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "B1",
+                "target": 0.6229142100539683,
+                "delay": 500
+              }
+            },
+            {
+              "name": "A3",
+              "concept": "A",
+              "start": 12000,
+              "end": 15000,
+              "returning": true,
+              "macro_f1": 0.7324552772490118,
+              "early_f1": 0.7674264070702372,
+              "late_f1": 0.7470895222802088,
+              "rules_at_end": 10,
+              "events": {
+                "adapt": 2796,
+                "update_consequent": 27475,
+                "create": 204,
+                "evict": 204,
+                "resident_evictions": 204,
+                "class_change": 440
+              },
+              "cohort": {
+                "original_ids": [
+                  207,
+                  208,
+                  209,
+                  210,
+                  211,
+                  212,
+                  213,
+                  214,
+                  215,
+                  216
+                ],
+                "survived_at_start_ids": [],
+                "survived_at_end_ids": [],
+                "dominant_ids": [],
+                "dominance_share": 0,
+                "activation_share": 0
+              },
+              "recovery": {
+                "reference_phase": "A2",
+                "target": 0.7198962602459016,
+                "delay": 500
+              }
+            }
+          ]
+        }
+      },
+      "support_matches_points_6_7": true
+    }
+  ]
+}

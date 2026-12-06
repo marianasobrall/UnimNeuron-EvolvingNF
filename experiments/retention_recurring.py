@@ -1,4 +1,9 @@
-"""Point 8: compare retention on the exact recurrent streams of points 6 and 7."""
+"""Point 8: compare retention on the exact recurrent streams of points 6 and 7.
+
+Run:   python experiments/retention_recurring.py              (limit of 5, results/6_retention)
+       python experiments/retention_recurring.py --budget 10  (limit of 10, results/6_retention/budget_10)
+"""
+import argparse
 import json
 import platform
 from collections import Counter
@@ -100,12 +105,18 @@ def add_recovery(y, reports, predictions):
 
 def verify_reference(case, point6, point7):
     scenario, seed = case["scenario"], case["seed"]
-    p6 = next(r for r in point6["runs"] if r["scenario"] == scenario and r["seed"] == seed
-              and r["budget"] == "five")
     p7 = next(r for r in point7["runs"] if r["scenario"] == scenario and r["seed"] == seed
               and r["max_rules"] == BUDGET)
     current = case["runs"]["support"]
     assert case["data_sha256"] == p7["data_sha256"]
+    if BUDGET != 5:
+        # Point 6 only has runs with five rules; for other limits Support must match point 7.
+        assert case["samples"] == p7["samples"]
+        assert current["final_rules"] == p7["final_rules"]
+        assert abs(current["global_macro_f1"] - p7["global_macro_f1"]) < 1e-12
+        return True
+    p6 = next(r for r in point6["runs"] if r["scenario"] == scenario and r["seed"] == seed
+              and r["budget"] == "five")
     for ref in (p6, p7):
         assert case["samples"] == ref["samples"]
         assert current["final_rules"] == ref["final_rules"]
@@ -140,12 +151,18 @@ def plot(cases):
         ax.legend()
         ax.grid(axis="y", alpha=0.25)
     axes[0].set_ylim(0, 1)
-    axes[1].set_ylim(-0.25, 5.25)
+    axes[1].set_ylim(-0.25, BUDGET + 0.25)
     fig.savefig(OUT / "recurring_retention.png", dpi=155)
     plt.close(fig)
 
 
 def main():
+    global BUDGET, OUT
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--budget", type=int, default=5, help="max_rules (default 5)")
+    BUDGET = parser.parse_args().budget
+    if BUDGET != 5:
+        OUT = OUT / f"budget_{BUDGET}"
     OUT.mkdir(parents=True, exist_ok=True)
     point6 = json.loads((ROOT / "results/6_recurring_drift/summary.json").read_text(encoding="utf-8"))
     point7 = json.loads((ROOT / "results/7_rule_budget/full/summary.json").read_text(encoding="utf-8"))
