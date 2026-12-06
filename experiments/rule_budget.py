@@ -39,10 +39,12 @@ STRUCTURAL_EVENTS = {"create", "evict", "merge", "absorbed", "class_change"}
 
 
 def budget_name(limit):
+    """Label used in tables and file names ('none' for no limit)."""
     return "none" if limit is None else str(limit)
 
 
 def write_csv(path, rows):
+    """Write a list of dicts to a CSV file, using the keys of the first row as header."""
     with path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]))
         writer.writeheader()
@@ -50,6 +52,7 @@ def write_csv(path, rows):
 
 
 def stream_hash(x, y):
+    """SHA-256 of the stream, used to check that runs that should share data really do."""
     digest = hashlib.sha256()
     digest.update(np.asarray(x, dtype="<f8").tobytes())
     digest.update(np.asarray(y, dtype="<i8").tobytes())
@@ -75,6 +78,13 @@ def rolling_f1(actual, predicted, window=WINDOW):
 
 
 def run_budget(scenario, seed, limit, phase_size, out, check_reference=False):
+    """Run one scenario, seed and rule limit and return its summary and windowed rows.
+
+    Every rule event is counted, overall and per phase, and each rule's creation and end are
+    kept to measure lifetimes. With `check_reference`, the original model runs alongside and its
+    predictions, rule counts and final parameters must match. With `out`, the per-sample log,
+    events and lifetimes are also saved.
+    """
     x, y, phases = recurring_stream(scenario, phase_size, seed)
     if out is not None:
         out.mkdir(parents=True, exist_ok=False)
@@ -121,6 +131,8 @@ def run_budget(scenario, seed, limit, phase_size, out, check_reference=False):
             raise AssertionError(f"Reference mismatch: {scenario}, {seed}, {limit}, {i + 1}")
         if limit is not None and rules[i] > limit:
             raise AssertionError("Rule budget exceeded after update")
+        # Checked after every update: rules created minus rules removed must equal the active
+        # rules.
         if counts["create"] - counts["evict"] - counts["absorbed"] != rules[i]:
             raise AssertionError("Rule lifecycle does not reconcile")
         if (i + 1) % phase_size == 0:
@@ -196,6 +208,9 @@ def run_job(job):
 
 
 def aggregate(runs, scenarios, seeds):
+    """Mean and SD of the main measures for each scenario and limit, and the paired difference of
+    each limit against no limit, seed by seed.
+    """
     aggregates, differences = [], []
     fields = ("global_macro_f1", "final_rules", "mean_active_rules", "resident_evictions")
     for scenario in scenarios:
@@ -222,6 +237,9 @@ def aggregate(runs, scenarios, seeds):
 
 
 def plot_results(runs, windows, phase_size, out):
+    """budget_evolution: windowed macro-F1 and rule count over time for every scenario;
+    budget_tradeoff: created vs rejected rules and macro-F1 vs rule base size in ABABA.
+    """
     fig, axes = plt.subplots(4, 2, figsize=(12, 12), constrained_layout=True)
     for row, scenario in enumerate(SCENARIOS):
         for limit in LIMITS:
@@ -274,6 +292,9 @@ def plot_results(runs, windows, phase_size, out):
 
 
 def main():
+    """Run all scenarios and seeds in parallel (four limits per job) and write the figures and
+    summary.json.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quick", action="store_true", help="one seed, 500 observations per phase")
     parser.add_argument("--workers", type=int, default=2)

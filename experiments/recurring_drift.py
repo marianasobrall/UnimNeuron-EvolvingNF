@@ -6,7 +6,7 @@ return, a fresh Safe model receives the *same* phase as a reset reference.
 All predictions are made before training on their observation.
 
 Run ``python experiments/recurring_drift.py --quick`` for a smoke check or
-``python experiments/recurring_drift.py`` for five paired seeds. Outputs go to
+``python experiments/recurring_drift.py`` for 30 paired seeds. Outputs go to
 results/6_recurring_drift/ (quick outputs to its quick/ subdirectory).
 """
 
@@ -35,7 +35,7 @@ from src.streams import CONCEPTS, recurring_stream
 OUT = ROOT / "results" / "6_recurring_drift"
 SCENARIOS = ("AAA", "ABB", "ABA", "ABABA")
 LIMITS = {"five": 5, "none": None}
-SEEDS = (0, 1, 2, 3, 4)
+SEEDS = tuple(range(30))
 PHASE_SIZE = 3000
 WINDOW = 250
 EARLY = 500
@@ -72,6 +72,9 @@ def recovery_delay(actual, predicted, target, window=WINDOW):
 
 
 def phase_details(scenario, phase_size):
+    """Name each phase (A1, B1, A2, ...) with its sample range, and mark the phases where a concept
+    comes back.
+    """
     counts = Counter()
     details = []
     for index, concept in enumerate(scenario):
@@ -84,6 +87,7 @@ def phase_details(scenario, phase_size):
 
 
 def snapshot(model):
+    """Antecedent (centre, width, support) of every active rule, keyed by rule ID."""
     return {model._ids[id(rule)]: RuleMemory(tuple(rule.center), float(rule.sigma),
                                              int(rule.support)) for rule in model.rules}
 
@@ -101,6 +105,12 @@ def fresh_predictions(x, y, limit, seed):
 
 
 def run_case(scenario, seed, limit, phase_size, check_instrumentation=False):
+    """Run one scenario, seed and limit, and measure every phase.
+
+    For each returning phase, an empty model is trained on the same phase only; the difference
+    between the two over the first EARLY samples tells whether continuing to learn helped.
+    Returns the summary of the run and the windowed rows for the CSV.
+    """
     x, y, source_phases = recurring_stream(scenario, phase_size, seed)
     phases = phase_details(scenario, phase_size)
     assert [(p["concept"], p["start"], p["end"]) for p in phases] == source_phases
@@ -140,6 +150,7 @@ def run_case(scenario, seed, limit, phase_size, check_instrumentation=False):
     all_activations = activations.rows()
     first_by_concept = {}
     for phase, state in zip(phases, snapshots):
+        # Rules active at the end of the first occurrence of each concept (its cohort).
         first_by_concept.setdefault(phase["concept"], state)
 
     phase_reports = []
@@ -149,6 +160,9 @@ def run_case(scenario, seed, limit, phase_size, check_instrumentation=False):
         initial_a = snapshots[0]
 
         def cohort_use(cohort):
+            """How many rules of a cohort (a set of rule IDs) are still active and how much of the
+            activation they receive in this phase.
+            """
             matches = [row for row in all_activations
                        if row["phase"] == name and row["rule_id"] in cohort]
             return dict(surviving_at_start=len(cohort & (set(snapshots[index - 1]) if index else set())),
@@ -170,6 +184,8 @@ def run_case(scenario, seed, limit, phase_size, check_instrumentation=False):
             prior = next(p for p in reversed(phase_reports) if p["concept"] == phase["concept"])
             reference = prior["late_f1"]
             target = TARGET_FRACTION * reference
+            # Reference: a model that starts from nothing at the return, on exactly the same
+            # samples.
             reset_pred = fresh_predictions(x[a:b], actual, limit, seed)
             cohort = first_by_concept[phase["concept"]]
             info["return_analysis"] = dict(
@@ -233,6 +249,7 @@ def plot_windows(rows, phase_size, out):
 
 
 def write_csv(path, rows):
+    """Write a list of dicts to a CSV file, using the keys of the first row as header."""
     with path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]))
         writer.writeheader()
@@ -240,6 +257,9 @@ def write_csv(path, rows):
 
 
 def main():
+    """Run every scenario, seed and limit, and save window_metrics.csv, the figure and
+    summary.json.
+    """
     parser = argparse.ArgumentParser()
     parser.add_argument("--quick", action="store_true", help="one seed, shorter phases")
     args = parser.parse_args()

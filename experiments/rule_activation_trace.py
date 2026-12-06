@@ -30,6 +30,12 @@ FIELDS = ("phase", "rule_id", "samples_present",
 
 
 def trace(run, limit, x, y):
+    """Train the model again on the AGRAWAL stream and accumulate every rule's activation per
+    phase.
+
+    At every observation the prediction, the rule count and the winning rule must match the log
+    of drift_agrawal.py, otherwise the script stops.
+    """
     accumulator = PhaseActivationAccumulator(PHASES)
     expected_winners = Counter()
     model = InstrumentedSafe(x.shape[1], 2, max_rules=limit,
@@ -76,6 +82,7 @@ def trace(run, limit, x, y):
 
 
 def plot_activation(runs):
+    """Figure with the activation share of the rules by phase, for the capped and uncapped runs."""
     import matplotlib
 
     matplotlib.use("Agg")
@@ -113,6 +120,9 @@ def plot_activation(runs):
 
 
 def main():
+    """Trace both AGRAWAL runs (limit of 5 and no limit) and write the CSVs, the figure and the
+    summary.
+    """
     OUT.mkdir(parents=True, exist_ok=True)
     x, y, _ = agrawal_drift_data()
     report = {"stream": "ConceptDrift_Agrawal functions 0->2",

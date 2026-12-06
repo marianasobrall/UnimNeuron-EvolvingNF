@@ -28,6 +28,9 @@ PARAMETERS = dict(safe_threshold=0.07, min_firing_for_update=0.05,
 
 def sine_data(size):
     # First-seen label encoding as in the original; min-max only uses samples already seen.
+    """First `size` samples of River's Sine stream (seed 42), with labels coded in order of
+    appearance and causal min-max scaling.
+    """
     rows, labels = zip(*synth.Sine(seed=SEED).take(size))
     features = tuple(rows[0])
     x = np.array([[row[key] for key in features] for row in rows], dtype=float)
@@ -36,6 +39,9 @@ def sine_data(size):
 
 
 def run(x, y, limit):
+    """Predict-then-train over the stream; returns the predictions, the rule count after each
+    update and the time taken.
+    """
     model = EvolvingNeuroFuzzyUnimSafe(x.shape[1], len(np.unique(y)),
                                      max_rules=limit, **PARAMETERS)
     predictions = np.empty_like(y)
@@ -43,6 +49,8 @@ def run(x, y, limit):
     start = perf_counter()
     for i in range(len(y)):
         sample = x[i:i + 1]
+        # The model has seen nothing before the first sample, so its first prediction is fixed to
+        # class 0.
         predictions[i] = model.predict(sample)[0] if i else 0
         model.partial_fit(sample, y[i:i + 1])
         rules[i] = model.n_rules_
@@ -50,6 +58,9 @@ def run(x, y, limit):
 
 
 def main():
+    """Run the capped and uncapped baselines twice each, check that both runs are identical, and
+    save the CSVs, the plot and summary.json.
+    """
     OUT.mkdir(parents=True, exist_ok=True)
     summary = []
     fig, ax = plt.subplots(constrained_layout=True)
@@ -83,6 +94,8 @@ def main():
     ax.legend()
     fig.savefig(OUT / "rule_evolution.png", dpi=160)
     plt.close(fig)
+    # Keep the earlier capped result next to the new one, so the two can be compared in
+    # summary.json.
     reference_path = ROOT / "experiments" / "results_repro" / "repro_summary.csv"
     with reference_path.open(newline="") as file:
         reference = next(row for row in csv.DictReader(file)

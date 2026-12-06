@@ -1,7 +1,11 @@
 """Reproduce three issues found in the original UnimNeuron code (supplementary material).
 
-1. Rule merging never happens with the default settings: the merge check always
-   looks at a rule that was just created (support 1), but it needs support >= 10.
+1. Rule merging never happens with the default settings when there is no limit
+   (or a limit of 5): the merge check looks at the rule that was just created
+   (support 1), but it needs support >= 10.
+1b. With a limit above 5, merges do happen, but for the wrong rule: when the new
+   rule is removed at once by the limit, the merge check runs on the last rule
+   still in the list, an older rule that can have support >= 10.
 2. ConceptDrift_Agrawal in exp_sota_comparison.py has no drift: both sides use
    Agrawal classification function 0, so the labels follow the same rule.
 3. Some parameters passed by exp_sota_comparison.py are not used by the models:
@@ -38,6 +42,9 @@ class MergeProbe(EvolvingNeuroFuzzyUnimSafe):
         self.checks, self.merges, self.last_rule_support = 0, 0, []
 
     def _maybe_merge_last_rule(self):
+        """Count the checks that pass the rule-count guard and keep the support of the rule being
+        checked.
+        """
         if self.n_rules_ > self.min_rules_for_merge:
             self.checks += 1
             self.last_rule_support.append(self.rules[-1].support)
@@ -47,6 +54,7 @@ class MergeProbe(EvolvingNeuroFuzzyUnimSafe):
 
 
 def sine_stream(size):
+    """First `size` samples of River's Sine stream (seed 42), as in point 1."""
     rows, labels = zip(*synth.Sine(seed=42).take(size))
     x = np.array([[row[key] for key in row] for row in rows], dtype=float)
     codes = {label: i for i, label in enumerate(dict.fromkeys(labels))}
@@ -54,6 +62,9 @@ def sine_stream(size):
 
 
 def merge_issue():
+    """Issue 1: how often the merge check runs, how often it merges, and the support of the rule it
+    looks at.
+    """
     x, y = sine_stream(SAMPLES)
     report = {}
     # With the limit of 5 the check is never reached (it needs more than 5 rules).
@@ -72,11 +83,38 @@ def merge_issue():
     return report
 
 
+def merge_after_eviction(scenario="ABA", seed=0):
+    """Issue 1b: with limits of 10 and 20 on the A/B streams, which rule does the merge check look at?
+
+    A new rule always has support 1, so a checked rule with support above 1 is an
+    older rule, checked only because the new one was removed by the limit.
+    """
+    from src.streams import recurring_stream
+    x, y, _ = recurring_stream(scenario, 3000, seed)
+    parameters = dict(safe_threshold=0.07, min_firing_for_update=0.05,
+                      tau_merge=0.62, drift_sensitivity=0.35)
+    report = {}
+    for limit in (10, 20):
+        model = MergeProbe(2, 2, max_rules=limit, random_state=seed, **parameters)
+        for i in range(len(y)):
+            model.partial_fit(x[i:i + 1], y[i:i + 1])
+        older = [s for s in model.last_rule_support if s > 1]
+        report[f"{scenario}, seed {seed}, limit {limit}"] = dict(
+            merge_checks=model.checks, merges=model.merges,
+            checks_on_an_older_rule=len(older),
+            checks_on_an_older_rule_with_support_10_or_more=sum(s >= 10 for s in older))
+    return report
+
+
 def agrawal_issue(size=20000):
     # Same definition as SYNTH_DATASETS["ConceptDrift_Agrawal"] in exp_sota_comparison.py.
+    """Issue 2: rebuild the AGRAWAL drift stream of exp_sota_comparison.py and check whether the
+    labels change after the drift.
+    """
     stream = synth.ConceptDriftStream(stream=synth.Agrawal(seed=1), drift_stream=synth.Agrawal(seed=2),
                                       seed=42, position=2500, width=1000)
     rows, labels = zip(*stream.take(size))
+    # Agrawal function 0 only depends on age; this recomputes its label for every sample.
     function_0 = np.array([int(r["age"] < 40 or r["age"] >= 60) for r in rows])
     labels = np.array(labels)
     after = slice(3000, size)
@@ -90,6 +128,9 @@ def agrawal_issue(size=20000):
 
 def ignored_parameters():
     # Parameters passed in exp_sota_comparison.py (Safe: lines ~1215-1223, PA: ~1227-1236).
+    """Issue 3: list the parameters passed to each model that its constructor does not accept, and
+    show that changing one of them leaves the predictions unchanged.
+    """
     passed = {
         "EvolvingNeuroFuzzyUnimSafe": (EvolvingNeuroFuzzyUnimSafe,
                                        ["max_rules", "safe_threshold", "min_firing_for_update",
@@ -117,8 +158,10 @@ def ignored_parameters():
 
 
 def main():
+    """Run the checks and save the results in summary.json."""
     OUT.mkdir(parents=True, exist_ok=True)
-    report = dict(merge=merge_issue(), agrawal=agrawal_issue(), ignored_parameters=ignored_parameters())
+    report = dict(merge=merge_issue(), merge_after_eviction=merge_after_eviction(),
+                  agrawal=agrawal_issue(), ignored_parameters=ignored_parameters())
     (OUT / "summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
 

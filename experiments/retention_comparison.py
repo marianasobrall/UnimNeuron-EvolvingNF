@@ -24,6 +24,9 @@ NAMES = dict(support="Support", lru="LRU", fifo="FIFO")
 
 
 def recurrent_data(seed):
+    """A-B-A stream from River's Agrawal generator: function 0, then 2, then 0 again, with PHASE
+    samples each and causal min-max scaling.
+    """
     x, y = [], []
     for offset, function in enumerate((0, 2, 0)):
         stream = synth.Agrawal(classification_function=function, seed=3 * seed + offset)
@@ -34,6 +37,7 @@ def recurrent_data(seed):
 
 
 def macro_f1(y, pred):
+    """Unweighted mean of the F1 of classes 0 and 1."""
     scores = []
     for label in (0, 1):
         true = y == label
@@ -44,12 +48,17 @@ def macro_f1(y, pred):
 
 
 def recovery(y, pred, start, end, reference_end):
+    """Recovery delay, with the target set to 90% of the macro-F1 over the REFERENCE samples before
+    `reference_end`.
+    """
     threshold = FRACTION * macro_f1(y[reference_end - REFERENCE:reference_end],
                                     pred[reference_end - REFERENCE:reference_end])
     return recovery_at_target(y, pred, start, end, threshold)
 
 
 def recovery_at_target(y, pred, start, end, threshold):
+    """Samples from `start` until two consecutive windows reach `threshold` (delay None if never).
+    """
     consecutive = 0
     for stop in range(start + WINDOW, end + 1, WINDOW):
         passes = macro_f1(y[stop - WINDOW:stop], pred[stop - WINDOW:stop]) >= threshold
@@ -60,6 +69,12 @@ def recovery_at_target(y, pred, start, end, threshold):
 
 
 def run(x, y, budget, policy, phases):
+    """Run one stream with one eviction policy.
+
+    Logs the rule events and, for every sample, the winning rule and the share of activation
+    that goes to the rules active at the end of A1. In A-B-A, also measures whether those rules
+    survive and are used again in A2.
+    """
     events, samples = [], []
     cohort, before_return = set(), set()
     candidate = winner = None
@@ -123,6 +138,9 @@ def run(x, y, budget, policy, phases):
 
 
 def add_common_recovery(case, traces):
+    """Recompute the recovery of the three policies with one shared target per phase, so their
+    delays can be compared.
+    """
     recurring = case["scenario"] == "aba"
     bounds = {"B": case["phases"]["B"]}
     if recurring:
@@ -138,6 +156,9 @@ def add_common_recovery(case, traces):
 
 
 def verify_reference(samples):
+    """Check that the Support run on the A-B stream matches the saved run of point 3, sample by
+    sample.
+    """
     path = ROOT / "results" / "3_drift_agrawal" / "capped_samples.csv"
     with path.open(newline="", encoding="utf-8") as file:
         expected = [tuple(int(row[k]) for k in ("sample", "actual", "prediction", "rules_after_update"))
@@ -146,6 +167,7 @@ def verify_reference(samples):
 
 
 def write_csv(path, header, rows):
+    """Write rows to a CSV file with the given header."""
     with path.open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(header)
@@ -153,6 +175,7 @@ def write_csv(path, header, rows):
 
 
 def plot(report, curves):
+    """Windowed macro-F1 per policy and the share of activation kept by the first-phase rules."""
     fig, axes = plt.subplots(2, 2, figsize=(11.5, 7), layout="constrained")
     for name, ax, title in (
         ("ab_42_5", axes[0, 0], "A→B gradual · 5 rules"),
@@ -193,6 +216,9 @@ def plot(report, curves):
 
 
 def main():
+    """Run every case (AGRAWAL A-B and A-B-A, several seeds and limits) with the three policies and
+    write the CSVs, the figure and summary.json.
+    """
     OUT.mkdir(parents=True, exist_ok=True)
     report = dict(versions=dict(python=platform.python_version(), numpy=np.__version__,
                                 river=river.__version__),

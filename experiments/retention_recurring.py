@@ -24,6 +24,13 @@ NAMES = {"support": "Support", "lru": "LRU", "fifo": "FIFO"}
 
 
 def run(x, y, phases, seed, policy):
+    """Run one stream with one eviction policy and measure every phase.
+
+    Evictions are split into immediate ones (the candidate itself leaves) and resident ones (an
+    active rule leaves). For each returning phase, the cohort is the set of rule IDs active at
+    the end of the concept's first occurrence; we record how many survive and how much
+    activation they receive.
+    """
     accumulator = PhaseActivationAccumulator({
         phase["name"]: (phase["start"] + 1, phase["end"]) for phase in phases
     })
@@ -36,6 +43,8 @@ def run(x, y, phases, seed, policy):
         kind = row["event"]
         events[phase][kind] += 1
         if kind == "create":
+            # The last rule created is the candidate; if it is the one evicted, it never entered
+            # the rule base.
             candidate = row["rule_id"]
         elif kind == "evict":
             key = "immediate_evictions" if row["rule_id"] == candidate else "resident_evictions"
@@ -89,6 +98,9 @@ def run(x, y, phases, seed, policy):
 
 
 def add_recovery(y, reports, predictions):
+    """Add the recovery delay at each return, with one target shared by the three policies: 90% of
+    the best late F1 of the previous occurrence.
+    """
     for i, phase in enumerate(reports["support"]["phases"]):
         if not phase["returning"]:
             continue
@@ -104,6 +116,9 @@ def add_recovery(y, reports, predictions):
 
 
 def verify_reference(case, point6, point7):
+    """Check that the Support run reproduces the saved runs of points 6 and 7 for the same scenario
+    and seed.
+    """
     scenario, seed = case["scenario"], case["seed"]
     p7 = next(r for r in point7["runs"] if r["scenario"] == scenario and r["seed"] == seed
               and r["max_rules"] == BUDGET)
@@ -130,6 +145,9 @@ def verify_reference(case, point6, point7):
 
 
 def plot(cases):
+    """Initial F1 and surviving cohort IDs at each return of ABABA, per policy (dots: seeds, bar:
+    mean).
+    """
     extended = [case for case in cases if case["scenario"] == "ABABA"]
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.5), layout="constrained")
     phases = ("A2", "B2", "A3")
@@ -157,6 +175,9 @@ def plot(cases):
 
 
 def main():
+    """Run ABA and ABABA for every seed and policy, check them against points 6 and 7, and write
+    the figure and recurring_summary.json.
+    """
     global BUDGET, OUT
     parser = argparse.ArgumentParser()
     parser.add_argument("--budget", type=int, default=5, help="max_rules (default 5)")
@@ -179,6 +200,8 @@ def main():
                     prefixes[seed, policy] = (predictions[policy], occupancy)
                 else:
                     for actual, expected in zip((predictions[policy], occupancy), prefixes[seed, policy]):
+                        # ABA is the beginning of ABABA, so the first 9,000 predictions must be
+                        # identical.
                         np.testing.assert_array_equal(actual[:len(expected)], expected)
                 print(scenario, seed, policy, f'F1={runs[policy]["global_macro_f1"]:.4f}', flush=True)
             add_recovery(y, runs, predictions)

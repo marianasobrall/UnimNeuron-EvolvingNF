@@ -68,6 +68,9 @@ class _EventCounterMixin:
         self.events = dict(created=0, evicted=0, new_rule_evicted=0, merged=0)
 
     def _wrap_create(self, create_fn, *args):
+        """Call the original _create_rule and count the creation, the eviction it causes and
+        whether the new rule itself was the one removed.
+        """
         before = {id(r) for r in self.rules}
         n_before = len(self.rules)
         create_fn(*args)
@@ -80,6 +83,8 @@ class _EventCounterMixin:
 
 
 class InstrumentedSafe(_EventCounterMixin, EvolvingNeuroFuzzyUnimSafe):
+    """Original Safe model that also counts rule creations, evictions and merges."""
+
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         self._init_events()
@@ -95,6 +100,8 @@ class InstrumentedSafe(_EventCounterMixin, EvolvingNeuroFuzzyUnimSafe):
 
 
 class InstrumentedPA(_EventCounterMixin, EvolvingNeuroFuzzyUnimPA):
+    """Original PA model that also counts rule creations and evictions."""
+
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         self._init_events()
@@ -149,11 +156,15 @@ PA_KW = dict(max_rules=5, C=0.25, use_PA_I=True, margin_threshold=0.8,
 
 
 def balanced_accuracy(y, y_pred):
+    """Mean of the per-class recalls."""
     recalls = [np.mean(y_pred[y == c] == c) for c in np.unique(y)]
     return float(np.mean(recalls))
 
 
 def build_models(n_features, n_classes):
+    """The four models run on every stream: Safe and PA as in the paper, Safe without a limit, and
+    the majority-class baseline.
+    """
     return {
         "ENF_Unim_Safe": InstrumentedSafe(n_features, n_classes, **SAFE_KW),
         "ENF_Unim_PA": InstrumentedPA(n_features, n_classes, **PA_KW),
@@ -163,6 +174,9 @@ def build_models(n_features, n_classes):
 
 
 def main():
+    """Run every stream with every model, prequentially, and save the summary table and the rule
+    logs.
+    """
     rows = []
     for ds_name, (ds, n_max) in STREAMS.items():
         print(f"\n=== {ds_name} (N={n_max}) ===")

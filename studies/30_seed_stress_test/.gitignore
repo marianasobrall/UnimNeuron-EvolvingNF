@@ -1,9 +1,0 @@
-.venv/
-.matplotlib/
-__pycache__/
-*.pyc
-RUN_30_SEEDS.log
-*.csv
-*.csv.gz
-*.pdf
-*.tex

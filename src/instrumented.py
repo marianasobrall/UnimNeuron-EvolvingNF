@@ -13,10 +13,12 @@ class _ObservedRules(list):
         self.model = model
 
     def append(self, rule):
+        """Give every new rule an ID and report its creation."""
         super().append(rule)
         self.model._register_rule(rule)
 
     def __delitem__(self, index):
+        """Report the removal before the ID is forgotten."""
         rule = self[index]
         super().__delitem__(index)
         self.model._emit("evict", rule)
@@ -27,20 +29,28 @@ class InstrumentedSafe(EvolvingNeuroFuzzyUnimSafe):
     """Log rule events and prediction activations without changing the base model."""
 
     def __init__(self, *args, on_event=None, on_activation=None, **kwargs):
+        """on_event receives one dict per rule event (create, adapt, update_consequent,
+        class_change, merge, absorbed, evict). on_activation receives one dict per rule and
+        prediction.
+        """
         super().__init__(*args, **kwargs)
         self._on_event = on_event
         self._on_activation = on_activation
         self._ids = {}
         self._next_id = 1
         self._predicting = False
+        # Replacing the list is enough to see every insertion and eviction made by the original
+        # code.
         self.rules = _ObservedRules(self)
 
     def _register_rule(self, rule):
+        """Assign the next ID; IDs are never reused within a run."""
         self._ids[id(rule)] = self._next_id
         self._next_id += 1
         self._emit("create", rule)
 
     def _emit(self, event, rule, *, related_rule_id=None, previous_class=None):
+        """Send one event with a copy of the rule's current state to on_event."""
         if self._on_event is None:
             return
         self._on_event({
@@ -57,6 +67,8 @@ class InstrumentedSafe(EvolvingNeuroFuzzyUnimSafe):
         })
 
     def _maybe_merge_last_rule(self):
+        """Run the original merge and, if two rules were merged, report which rule absorbed which.
+        """
         if not self.rules:
             return super()._maybe_merge_last_rule()
 
@@ -69,6 +81,8 @@ class InstrumentedSafe(EvolvingNeuroFuzzyUnimSafe):
             if self._on_event is not None:
                 survivor, old_class = next(
                     (rule, old_class) for rule, (support, old_class) in zip(self.rules, before)
+                    # The merge adds the absorbed rule's support to the survivor, so the survivor
+                    # is the rule whose support changed.
                     if rule.support != support
                 )
                 absorbed_id = self._ids[id(absorbed)]
@@ -80,6 +94,9 @@ class InstrumentedSafe(EvolvingNeuroFuzzyUnimSafe):
             del self._ids[id(absorbed)]
 
     def _update_one(self, x, y):
+        """Keep the supports before the update so _safe_update_consequents can tell which rule
+        adapted.
+        """
         if self._on_event is None:
             return super()._update_one(x, y)
 
@@ -90,6 +107,7 @@ class InstrumentedSafe(EvolvingNeuroFuzzyUnimSafe):
         super()._update_one(x, y)
 
     def _safe_update_consequents(self, x, y):
+        """Report antecedent adaptations and class-count changes made by the original update."""
         if self._on_event is None:
             return super()._safe_update_consequents(x, y)
 
@@ -110,6 +128,7 @@ class InstrumentedSafe(EvolvingNeuroFuzzyUnimSafe):
                 self._emit("class_change", rule, previous_class=old_class)
 
     def _predict_one(self, x):
+        """Mark the prediction step, so activations are only logged when the model predicts."""
         self._predicting = True
         try:
             return super()._predict_one(x)
@@ -117,6 +136,7 @@ class InstrumentedSafe(EvolvingNeuroFuzzyUnimSafe):
             self._predicting = False
 
     def _compute_rule_activations_and_dists(self, x):
+        """Log every rule's activation during prediction, marking the rule with the highest one."""
         activations, distances = super()._compute_rule_activations_and_dists(x)
         if self._predicting and self._on_activation is not None and activations.size:
             winner = int(np.argmax(activations)) if np.any(activations > 0) else -1

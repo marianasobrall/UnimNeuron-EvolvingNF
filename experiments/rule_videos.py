@@ -42,6 +42,7 @@ PHASE = 3000       # phase size of the recurring scenarios, as in points 6 to 8
 
 
 def macro_f1(actual, pred):
+    """Unweighted mean of the F1 of classes 0 and 1."""
     scores = []
     for c in (0, 1):
         tp = np.sum((pred == c) & (actual == c))
@@ -84,6 +85,9 @@ def record(x, y, limit, step, policy="support", first_phase_end=None):
 
 
 def draw_panel(ax, title, frame, short_lived, x, y, step, show_old):
+    """Draw one frame: recent samples, one circle per active rule (centre and width) and crosses
+    for rules created and removed since the last frame.
+    """
     end = frame["sample"]
     ax.clear()
     ax.set_facecolor(BG)
@@ -134,6 +138,9 @@ def animate(name, panels, step, heading, shape=None, show_old=False, legend=None
 
 
 def phase_heading(scenario, phase):
+    """Return a function that gives the title of a frame from the sample number (phase and
+    concept).
+    """
     def heading(sample):
         k = min((sample - 1) // phase, len(scenario) - 1)
         label = scenario[k]
@@ -144,6 +151,7 @@ def phase_heading(scenario, phase):
 
 
 def sine_limit(size):
+    """Video 1: Sine stream with max_rules=5 next to no limit."""
     x, y = sine_data(size)
     step = size // 200
     panels = {"Limite de 5 regras": (*record(x, y, 5, step), x, y),
@@ -152,6 +160,7 @@ def sine_limit(size):
 
 
 def drift_types(size):
+    """Video 2: the three drift types side by side, no limit."""
     position, width = size // 3, size // 3
     step = size // 240
     names = {"abrupt": "Abrupto", "gradual": "Gradual", "incremental": "Incremental"}
@@ -169,6 +178,9 @@ def drift_types(size):
 
 
 def recurring(name, scenario, phase, limits=None, policies=None, shape=None):
+    """One A-B-A video: one panel per limit or per policy, with the rules of the first A drawn
+    thicker.
+    """
     x, y, _ = recurring_stream(scenario, phase, SEED)
     step = len(y) // 240
     panels = {}
@@ -182,6 +194,7 @@ def recurring(name, scenario, phase, limits=None, policies=None, shape=None):
 
 
 def main(quick=False):
+    """Record the five videos (shorter streams with quick=True)."""
     sine_size, drift_size, phase = (1000, 1200, 400) if quick else (5000, 6000, PHASE)
     print("sine_limit", sine_limit(sine_size), flush=True)
     print("drift_types", drift_types(drift_size), flush=True)

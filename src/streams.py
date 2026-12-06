@@ -43,6 +43,9 @@ SCENARIOS = ("AAA", "ABB", "ABA", "ABABA")
 
 
 def concept_samples(concept, size, rng):
+    """Draw `size` independent samples of one concept: x1 in its range, x2 in [0, 1], class 1 above
+    the line x1 + x2 = threshold.
+    """
     low, high = CONCEPTS[concept]["x1_range"]
     x1 = rng.uniform(low, high, size)
     x2 = rng.uniform(0.0, 1.0, size)
@@ -80,6 +83,9 @@ DRIFT_TYPES = ("abrupt", "gradual", "incremental")
 
 
 def drift_stream(kind, size, position, width, seed):
+    """Stream of `size` samples that changes from A to B at `position` (see the drift types above).
+    `width` is the length of the transition for gradual and incremental drift.
+    """
     if kind not in DRIFT_TYPES:
         raise ValueError(f"unknown drift type: {kind}")
     if not 0 < position < size:
@@ -100,8 +106,10 @@ def drift_stream(kind, size, position, width, seed):
 
     a, b = CONCEPTS["A"], CONCEPTS["B"]
     if kind == "incremental":
+        # Incremental: every sample is a mix, so the concept itself moves a little at each step.
         weight = share_b
     else:
+        # Gradual: each sample is fully A or fully B; the chance of B grows during the transition.
         weight = (u_mix < share_b).astype(float)
 
     low = a["x1_range"][0] + weight * (b["x1_range"][0] - a["x1_range"][0])

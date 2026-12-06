@@ -1,7 +1,7 @@
 """Point 4: rule evolution under three levels of data complexity.
 
 Three stationary streams (simple, medium, overlap) of 30,000 samples, each with
-max_rules=5 and without a limit, for five seeds. For the first seed the original
+max_rules=5 and without a limit, for 30 seeds. For the first seed the original
 UnimNeuron-Safe runs next to the instrumented copy and the script stops if their
 predictions differ; the event logs are also only saved for that seed.
 
@@ -32,7 +32,7 @@ from src.streams import COMPLEXITY_LEVELS, bayes_accuracy, gaussian_clouds
 
 OUT = ROOT / "results" / "5_complexity"
 SIZE = 30000
-SEEDS = (0, 1, 2, 3, 4)
+SEEDS = tuple(range(30))
 WINDOW = 500
 BLOCK = 5000
 LIMITS = {"capped": 5, "uncapped": None}
@@ -43,6 +43,7 @@ COLOURS = {"simple": "#1e8449", "medium": "#d68910", "overlap": "#c0392b"}
 
 
 def load(level, size, seed):
+    """One complexity level for one seed, already scaled with the causal min-max."""
     x, y = gaussian_clouds(size, COMPLEXITY_LEVELS[level], seed)
     return causal_minmax(x), y
 
@@ -96,6 +97,7 @@ def run(tag, x, y, limit, out=None):
             rules[i] = traced.n_rules_
         seconds = perf_counter() - start
 
+    # Every rule ever created must be either still active or logged as removed.
     if events["create"] - events["evict"] - events["absorbed"] != traced.n_rules_:
         raise AssertionError(f"{tag}: rule counts do not add up")
 
@@ -112,6 +114,7 @@ def run(tag, x, y, limit, out=None):
 
 
 def f1_per_class(actual, pred, c):
+    """F1 of class `c`, treating the other class as negative (0 if the class never appears)."""
     tp = np.sum((pred == c) & (actual == c))
     fp = np.sum((pred == c) & (actual != c))
     fn = np.sum((pred != c) & (actual == c))
@@ -119,10 +122,12 @@ def f1_per_class(actual, pred, c):
 
 
 def macro_f1(actual, pred):
+    """Unweighted mean of the F1 of classes 0 and 1."""
     return float(np.mean([f1_per_class(actual, pred, c) for c in (0, 1)]))
 
 
 def rolling_macro_f1(actual, pred):
+    """Macro-F1 over the last WINDOW samples at every position (shorter window at the start)."""
     def rolling_sum(flags):
         total = np.concatenate(([0], np.cumsum(flags)))
         ends = np.arange(1, len(flags) + 1)
@@ -139,6 +144,9 @@ def rolling_macro_f1(actual, pred):
 
 
 def growth(rules, rules_info, size):
+    """How fast the rule base grows: samples needed to reach 50% and 90% of the final rule count,
+    and rules created per block.
+    """
     final = int(rules[-1])
     created = [r["created_at"] for r in rules_info.values()]
     return {
@@ -150,6 +158,7 @@ def growth(rules, rules_info, size):
 
 
 def plot_data(size, out):
+    """Scatter plot of the first 2,000 samples of each level (first seed)."""
     fig, axes = plt.subplots(1, 3, figsize=(11, 3.6), sharex=True, sharey=True,
                              constrained_layout=True)
     for ax, level in zip(axes, COMPLEXITY_LEVELS):
@@ -197,6 +206,7 @@ def plot_results(curves, size, out):
 
 
 def latex_table(report, out):
+    """Write the summary table used in the paper."""
     rows = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
             r" & & \multicolumn{2}{c}{Macro-F1} & \multicolumn{2}{c}{Rules created} & Final rules \\",
             r"Level & Best acc. & limit 5 & no limit & limit 5 & no limit & no limit \\",
@@ -238,6 +248,9 @@ def run_seed(job):
 
 
 def main():
+    """Run every seed in parallel, average the results and write the figures, the LaTeX table and
+    summary.json.
+    """
     out, size, seeds = OUT, SIZE, SEEDS
     if "--quick" in sys.argv:
         out, size, seeds = OUT / "quick", 3000, SEEDS[:2]

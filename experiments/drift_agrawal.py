@@ -58,6 +58,11 @@ def agrawal_drift_data():
 
 
 def run(name, x, y, limit):
+    """Run the original and the instrumented model side by side on the AGRAWAL stream.
+
+    The script stops if they ever differ. Saves the rule events, one row per sample (prediction
+    and winning rule) and one row per rule (creation, removal, activations).
+    """
     events = Counter()
     lifetimes = {}
     dominant = {}
@@ -140,10 +145,14 @@ def event_samples(name, kinds):
 
 
 def balanced_accuracy(actual, predicted):
+    """Mean of the per-class recalls, so a model that always predicts the majority class scores
+    0.5.
+    """
     return float(np.mean([np.mean(predicted[actual == c] == c) for c in np.unique(actual)]))
 
 
 def phase_metrics(samples):
+    """Accuracy, balanced accuracy and majority-class rate over the whole stream and each phase."""
     actual = np.array([s["actual"] for s in samples])
     predicted = np.array([s["prediction"] for s in samples])
     result = {}
@@ -165,6 +174,7 @@ def event_rates(times):
 
 
 def windowed_accuracy(samples):
+    """Accuracy over the last WINDOW samples at every position."""
     correct = np.array([s["correct"] for s in samples], dtype=float)
     cumulative = np.concatenate(([0.0], np.cumsum(correct)))
     ends = np.arange(1, len(correct) + 1)
@@ -173,11 +183,13 @@ def windowed_accuracy(samples):
 
 
 def mark_drift(ax):
+    """Shade the drift window and mark its centre on a plot."""
     ax.axvspan(*DRIFT_WINDOW, color="grey", alpha=0.18, lw=0)
     ax.axvline(DRIFT_POSITION, color="black", ls="--", lw=0.9)
 
 
 def plot_timeline(runs, times):
+    """Accuracy, rule count and rule events over time for both runs, with the drift marked."""
     edges = np.arange(0, SIZE + BLOCK, BLOCK)
     fig, axes = plt.subplots(4, 1, figsize=(10, 10), sharex=True, constrained_layout=True)
     colours = {"capped": "#c0392b", "uncapped": "#2471a3"}
@@ -210,6 +222,7 @@ def plot_timeline(runs, times):
 
 
 def plot_lifetimes(lifetimes):
+    """One horizontal line per rule, from its creation to its removal (run without a limit)."""
     fig, ax = plt.subplots(figsize=(10, 5), constrained_layout=True)
     for rule in lifetimes.values():
         end = rule["ended_at"] or SIZE
@@ -223,6 +236,9 @@ def plot_lifetimes(lifetimes):
 
 
 def main():
+    """Run the capped and uncapped models on the AGRAWAL stream and write the logs, the figures and
+    summary.json.
+    """
     OUT.mkdir(parents=True, exist_ok=True)
     x, y, features = agrawal_drift_data()
     report = dict(dataset="ConceptDrift_Agrawal", functions="0 -> 2", samples=SIZE,

@@ -15,12 +15,15 @@ from math import dist, isfinite, log
 
 @dataclass(frozen=True)
 class RuleMemory:
+    """Antecedent of one rule at one moment: Gaussian centre, width and support."""
+
     center: tuple[float, ...]
     sigma: float
     support: int
 
     @classmethod
     def from_event(cls, row):
+        """Build a RuleMemory from one row of the event log, rejecting impossible values."""
         center = tuple(float(value) for value in json.loads(row["center"]))
         sigma = float(row["sigma"])
         support = int(row["support"])
@@ -32,6 +35,7 @@ class RuleMemory:
 
 
 def _open_csv(path):
+    """Open a CSV file, compressed (.gz) or not."""
     return gzip.open(path, "rt", encoding="utf-8", newline="") if str(path).endswith(".gz") else open(
         path, "r", encoding="utf-8", newline="")
 
@@ -164,6 +168,7 @@ class PhaseActivationAccumulator:
                                                        "winner_to_mean_sum": 0.0})
 
     def on_activation(self, row):
+        """Receive one rule's activation; a new sample number closes the previous sample."""
         sample = int(row["sample"])
         if self._sample is not None and sample < self._sample:
             raise ValueError("Activation samples must be ordered")
@@ -173,6 +178,7 @@ class PhaseActivationAccumulator:
         self._buffer.append(row)
 
     def _flush(self):
+        """Add the buffered sample to its phase totals after checking the rows are consistent."""
         if not self._buffer:
             return
         matches = [name for name, (first, last) in self.phases.items()
@@ -192,6 +198,7 @@ class PhaseActivationAccumulator:
             weights = [value / total for value in values]
             statistics = self._phase_selectivity[phase]
             statistics["samples"] += 1
+            # Entropy divided by its maximum, log(number of rules), so it stays between 0 and 1.
             statistics["entropy_sum"] += -sum(weight * log(weight) for weight in weights
                                                 if weight > 0) / log(len(weights))
             statistics["winner_to_mean_sum"] += max(values) * len(values) / total

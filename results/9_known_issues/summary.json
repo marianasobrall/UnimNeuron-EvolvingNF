@@ -24,6 +24,20 @@
     },
     "min_support_for_merge_default": 10
   },
+  "merge_after_eviction": {
+    "ABA, seed 0, limit 10": {
+      "merge_checks": 4889,
+      "merges": 19,
+      "checks_on_an_older_rule": 4646,
+      "checks_on_an_older_rule_with_support_10_or_more": 19
+    },
+    "ABA, seed 0, limit 20": {
+      "merge_checks": 2243,
+      "merges": 22,
+      "checks_on_an_older_rule": 2158,
+      "checks_on_an_older_rule_with_support_10_or_more": 1082
+    }
+  },
   "agrawal": {
     "classification_function_before": 0,
     "classification_function_after": 0,

@@ -18,6 +18,9 @@ ACTIVATION_FIELDS = ("sample", "rule_id", "activation", "dominant")
 
 
 def evaluate(model, x, y, baseline_file):
+    """Run the instrumented model on the Sine stream and stop at the first sample that differs from
+    the saved baseline (prediction or rule count).
+    """
     with baseline_file.open(newline="") as file:
         reference = csv.DictReader(file)
         for sample, (row, label) in enumerate(zip(x, y), start=1):
@@ -33,6 +36,12 @@ def evaluate(model, x, y, baseline_file):
 
 
 def trace(name, size, limit):
+    """Run the instrumented model on the first `size` Sine samples and save every rule event and
+    activation.
+
+    Returns the summary, the lifetime of each rule, the created/removed counts per 250 samples
+    and the parameters of rule 1 over time.
+    """
     x, y = sine_data(size)
     events = Counter()
     lifetimes = {}
@@ -96,6 +105,10 @@ def trace(name, size, limit):
 
 def check_merge():
     # The Sine runs use the defaults. Here we relax the merge guards to test logging.
+    """Force merges on a short stream and check that the instrumented model logs them without
+    changing anything: the merge and absorbed events must pair up, and every rule must match the
+    original model.
+    """
     x, y = sine_data(30)
     params = dict(min_rules_for_merge=1, min_support_for_merge=1, tau_merge=0.0)
     events = []
@@ -121,6 +134,7 @@ def check_merge():
 
 
 def plot(short_runs):
+    """Created and removed rules over time, rule lifetimes and the parameters of rule 1."""
     fig, axes = plt.subplots(2, 2, figsize=(11, 6.8), constrained_layout=True)
     for ax, (summary, _, churn, _) in zip(axes[0], short_runs):
         edges = 250 * np.arange(churn.shape[1] + 1)
@@ -147,6 +161,9 @@ def plot(short_runs):
 
 
 def main():
+    """Trace the two short Sine runs, check the full 40,000-sample run against the baseline, test
+    the merge logging and write timeline.png and summary.json.
+    """
     OUT.mkdir(parents=True, exist_ok=True)
     short_runs = []
     report = dict(dataset="Sine_synth", seed=SEED, parameters=PARAMETERS, runs=[])

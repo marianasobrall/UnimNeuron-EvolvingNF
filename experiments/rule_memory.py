@@ -17,6 +17,7 @@ from src.memory_metrics import (compare_snapshots, dominant_activation_by_phase,
 
 SOURCE = ROOT / "results" / "3_drift_agrawal"
 OUT = ROOT / "results" / "4_rule_memory"
+# Every 250 samples, plus 1,999: the last sample before the drift starts at 2,000.
 CHECKPOINTS = tuple(sorted(set(range(250, 20001, 250)) | {1999}))
 COMPARISONS = {"through_drift": (1999, 3000),
                "early_post_drift": (1999, 3500)}
@@ -25,6 +26,7 @@ PHASES = {"before": (1, 1999), "drift": (2000, 3000),
 
 
 def write_rows(path, fields, rows):
+    """Write a list of dicts to a CSV file with the given columns."""
     with path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=fields)
         writer.writeheader()
@@ -70,6 +72,9 @@ def plot_memory(traces):
 
 
 def main():
+    """Rebuild the rule base at each checkpoint from the AGRAWAL event logs, compare it before and
+    after the drift, and write the CSVs, the figure and summary.json.
+    """
     OUT.mkdir(parents=True, exist_ok=True)
     baseline = json.loads((SOURCE / "summary.json").read_text(encoding="utf-8"))
     if (baseline["drift_window"] != [2000, 3000] or

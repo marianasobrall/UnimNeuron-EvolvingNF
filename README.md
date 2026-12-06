@@ -74,6 +74,8 @@ python experiments/recurring_drift.py
 python experiments/rule_budget.py
 python experiments/retention_comparison.py
 python experiments/retention_recurring.py
+python experiments/retention_recurring.py --budget 10
+python experiments/policy_stats.py
 python experiments/known_issues.py
 ```
  
@@ -86,7 +88,13 @@ Scripts with a `--quick` option run a short version for testing.
 - Main metric: macro-F1, overall and over a sliding window.
 - Features are scaled with an online min–max that only uses samples already
   seen (`src/preprocessing.py`). The A/B streams are generated in [0, 1].
-- Fixed seeds; the newer experiments use five seeds (0–4).
+- Fixed seeds; points 4 to 8 use 30 paired seeds (0–29): for each seed, all
+  configurations being compared see the same stream. Points 6 and 8 add paired
+  tests (Wilcoxon; for the policies, Friedman with a Holm correction, in
+  `experiments/policy_stats.py`).
+- The saved results were produced on one machine. On another machine the
+  predictions and scores are the same, but the stored `data_sha256` values can
+  differ, so points 6, 7 and 8 should be run again together on the same machine.
 ## Tests
  
 ```bash
@@ -97,12 +105,18 @@ python -m unittest discover -s tests
 
 `experiments/known_issues.py` reproduces each one (results in
 `results/9_known_issues/summary.json`); they are also described in the
-supplementary material of the paper.
+supplementary material of the paper and in
+[`docs/supplementary_known_issues.md`](docs/supplementary_known_issues.md),
+with the expected behaviour, how to reproduce it and the observed result.
 
 - Rule merging never happens with the default settings. With `max_rules=5` the
   check is never reached (it needs more than 5 rules). Without a limit it is
   reached, but it always looks at a rule that was just created (support 1),
   while it needs both rules to have support ≥ 10.
+- With a limit above 5, the merge check can look at the wrong rule: when the
+  new rule is removed at once by the limit, the check runs on the last rule
+  left in the list, an older rule that may pass the support guard. This is
+  where the merges reported in points 7 and 8 for limits of 10 and 20 come from.
 - Parameters passed by `exp_sota_comparison.py` are ignored by the models
   (absorbed by `**kwargs`): `safe_threshold`, `min_firing_for_update` and
   `drift_sensitivity` for Safe, and `use_PA_I`, `margin_threshold` and

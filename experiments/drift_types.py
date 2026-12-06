@@ -5,7 +5,7 @@ gradual and incremental. The change starts early (2,000) or late (10,000) in a
 stream of 20,000 samples; gradual and incremental changes last 2,000 samples.
 For the same seed, the three streams use the same random numbers, so they differ
 only in how the change happens. Each case runs with max_rules=5 and without a
-limit, for five seeds.
+limit, for 30 seeds.
 
 Features already lie in [0, 1], so no scaling is used (no future information).
 For the first seed the original model runs next to the instrumented one and the
@@ -49,7 +49,7 @@ SIZE = 20000
 POSITIONS = {"early": 2000, "late": 10000}
 WIDTH = 2000
 LIMITS = {"capped": 5, "uncapped": None}
-SEEDS = (0, 1, 2, 3, 4)
+SEEDS = tuple(range(30))
 WINDOW = 500
 STEADY = 2000
 RECOVERY_SHARE = 0.9
@@ -63,6 +63,7 @@ COLOURS = {"abrupt": "#c0392b", "gradual": "#d68910", "incremental": "#2471a3"}
 
 
 def rolling_macro_f1(actual, pred):
+    """Macro-F1 over the last WINDOW samples at every position (shorter window at the start)."""
     def rolling_sum(flags):
         total = np.concatenate(([0], np.cumsum(flags)))
         ends = np.arange(1, len(flags) + 1)
@@ -79,6 +80,7 @@ def rolling_macro_f1(actual, pred):
 
 
 def macro_f1(actual, pred):
+    """Unweighted mean of the F1 of classes 0 and 1 over the given samples."""
     scores = []
     for c in (0, 1):
         tp = np.sum((pred == c) & (actual == c))
@@ -88,10 +90,16 @@ def macro_f1(actual, pred):
 
 
 def snapshot(model):
+    """Centre and width of every active rule, keyed by rule ID."""
     return {model._ids[id(r)]: (r.center.copy(), r.sigma) for r in model.rules}
 
 
 def run(x, y, limit, position, check, events_file=None):
+    """Predict-then-train over one stream and record predictions, rule counts and rule events.
+
+    With `check`, the original model runs alongside and must give the same predictions. Rule
+    snapshots are taken at the start and at the end of the transition.
+    """
     events = Counter()
     times = {kind: [] for kind in COUNTED}
     created_at = {}
@@ -122,6 +130,8 @@ def run(x, y, limit, position, check, events_file=None):
     start = perf_counter()
     for i in range(len(y)):
         if i in (position, position + WIDTH):
+            # Snapshots before learning sample i: the state at the start and at the end of the
+            # transition.
             snaps[i] = snapshot(traced)
         xi, yi = x[i:i + 1], y[i:i + 1]
         pred[i] = int(traced.predict(xi)[0]) if i else 0
@@ -141,6 +151,9 @@ def run(x, y, limit, position, check, events_file=None):
 
 
 def memory_change(before, after):
+    """Compare two snapshots: how many rules survived or are new, and how much the survivors moved
+    (median centre shift and width ratio).
+    """
     kept = sorted(set(before) & set(after))
     shifts = [float(np.linalg.norm(after[r][0] - before[r][0])) for r in kept]
     ratios = [after[r][1] / before[r][1] for r in kept]
@@ -151,6 +164,9 @@ def memory_change(before, after):
 
 
 def summarise(y, r, kind, position, target):
+    """All the per-run measures stored in summary.json (performance by phase, drop, time below,
+    rule events and memory change).
+    """
     end = position if kind == "abrupt" else position + WIDTH
     f1 = rolling_macro_f1(y, r["pred"])
     # the window only counts once it holds samples from after the change
@@ -207,6 +223,9 @@ def plot_generation(position):
 
 
 def plot_results(curves, size):
+    """Windowed macro-F1 (with and without the limit) and the rule count over time, mean of the
+    seeds.
+    """
     t = np.arange(1, size + 1)
     fig, axes = plt.subplots(3, 2, figsize=(11, 9), sharex=True, constrained_layout=True)
     for col, (pos_name, position) in enumerate(POSITIONS.items()):
@@ -238,6 +257,7 @@ def plot_results(curves, size):
 
 
 def mean_sd(values, digits):
+    """'mean ± SD' for the LaTeX table, ignoring missing values."""
     values = [v for v in values if v is not None]
     if not values:
         return "--"
@@ -245,6 +265,7 @@ def mean_sd(values, digits):
 
 
 def latex_table(report):
+    """Write the summary table used in the paper."""
     rows = [r"\begin{tabular}{llcccccc}", r"\toprule",
             r"Drift & Start & F1 after (5) & F1 after (none) & Drop (none) & "
             r"Time below (none) & New rules (none) & Centre shift (none) \\",
@@ -267,6 +288,7 @@ def latex_table(report):
 
 
 def setup(quick):
+    """Switch the constants to the short version when --quick is given."""
     global OUT, SIZE, POSITIONS, WIDTH, SEEDS
     if quick:
         OUT, SIZE, SEEDS = ROOT / "results" / "5_drift_types" / "quick", 4000, (0,)
@@ -274,6 +296,7 @@ def setup(quick):
 
 
 def run_seed(job):
+    """Run the three drift types for one seed, position and limit (one parallel job)."""
     pos_name, position, name, limit, seed = job
     setup("--quick" in sys.argv)
     runs, streams = {}, {}
@@ -287,6 +310,9 @@ def run_seed(job):
 
 
 def main():
+    """Run every case in parallel, summarise each seed and write the figures, the LaTeX table and
+    summary.json.
+    """
     setup("--quick" in sys.argv)
     OUT.mkdir(parents=True, exist_ok=True)
 
