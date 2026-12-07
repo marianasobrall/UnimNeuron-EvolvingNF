@@ -36,7 +36,10 @@ Macro-F1 values are means over 30 seeds; details are in the notebooks.
   rules on average. Without drift, 20 rules give the same result as no limit.
 - **Eviction policies (point 8).** With 5 rules, LRU and FIFO reach about 0.66
   against 0.57 for the original policy (Holm-corrected p ≈ 10⁻⁸), because they
-  always admit the new rule. FIFO and LRU differ by only about 0.003.
+  always admit the new rule. FIFO and LRU differ by only about 0.003. With 10
+  rules the advantage over the original policy remains (0.75 and 0.73 against
+  0.65 in A–B–A–B–A), but LRU is now ahead of FIFO by about 0.013, so the
+  better of the two depends on the limit.
 
 ## Setup
 
